@@ -1728,3 +1728,13 @@ button, a {
     height: 85px;
   }
 }
+@media (max-width: 768px) {
+  .phone-frame {
+    height: 240px;
+  }
+
+  .phone-screen {
+    height: 228px;
+    overflow: hidden;
+  }
+}
