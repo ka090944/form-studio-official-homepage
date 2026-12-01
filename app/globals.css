@@ -1632,3 +1632,99 @@ button, a {
     font-size: 6px;
   }
 }
+/* FORM STUDIO 修正：ロゴ・アイコン・スマホ表示 */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo-symbol {
+  display: block;
+  width: 35px;
+  height: 29px;
+  object-fit: contain;
+}
+
+.visual-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual-logo img {
+  width: 58%;
+  height: 58%;
+  object-fit: contain;
+}
+
+.service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-icon svg {
+  width: 38px;
+  height: 38px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.about-mark {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.about-mark img {
+  display: block;
+  width: 150px;
+  height: 120px;
+  object-fit: contain;
+  opacity: 0.35;
+}
+
+@media (max-width: 768px) {
+  .phone-frame {
+    height: 290px;
+    overflow: hidden;
+  }
+
+  .phone-screen {
+    height: 278px;
+    overflow: hidden;
+  }
+
+  .phone-hero {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .phone-section {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .phone-price {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .phone-cta {
+    margin-top: 7px;
+  }
+
+  .logo-symbol {
+    width: 29px;
+    height: 25px;
+  }
+
+  .about-mark img {
+    width: 105px;
+    height: 85px;
+  }
+}
