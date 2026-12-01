@@ -1738,3 +1738,35 @@ button, a {
     overflow: hidden;
   }
 }
+
+/* 全体の縦の余白をコンパクトに */
+section {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+/* PC */
+@media (min-width: 769px) {
+  section {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+}
+
+/* スマホ */
+@media (max-width: 768px) {
+  section {
+    padding-top: 38px;
+    padding-bottom: 38px;
+  }
+
+  .phone-frame {
+    height: 240px;
+  }
+
+  .phone-screen {
+    height: 228px;
+    overflow: hidden;
+  }
+}
+
