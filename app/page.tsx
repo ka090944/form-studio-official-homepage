@@ -1,4 +1,3 @@
-
 const plans = [
   {
     name: "シンプルプラン",
@@ -49,12 +48,35 @@ const steps = [
   { number: "04", title: "公開・納品", text: "最終確認後、ホームページを公開して納品します。" },
 ];
 
+function ServiceIcon({ number }: { number: string }) {
+  return (
+    <div className="service-icon" aria-hidden="true">
+      {number === "01" ? (
+        <svg viewBox="0 0 48 48" fill="none">
+          <rect x="8" y="9" width="32" height="29" rx="2" />
+          <path d="M8 17h32M14 23h20M14 28h20M14 33h12" />
+        </svg>
+      ) : number === "02" ? (
+        <svg viewBox="0 0 48 48" fill="none">
+          <rect x="14" y="5" width="20" height="38" rx="3" />
+          <path d="M21 10h6M21 37h6" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M8 13h32M8 24h32M8 35h21" />
+          <circle cx="35" cy="35" r="5" />
+        </svg>
+      )}
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <main>
       <header className="header">
         <a className="logo" href="#top">
-          <span className="logo-mark">F.</span>
+          <img className="logo-symbol" src="/fs-monogram.svg" alt="FORM STUDIO" />
           <span className="logo-name">FORM STUDIO</span>
         </a>
         <nav>
@@ -86,7 +108,9 @@ export default function Home() {
           <div className="visual-top"><span>FORM STUDIO</span><span>WEB DESIGN</span></div>
           <div className="visual-center">
             <span className="visual-small">DESIGN WITH PURPOSE</span>
-            <div className="visual-shape"><span>F</span></div>
+            <div className="visual-shape visual-logo">
+              <img src="/fs-monogram.svg" alt="FORM STUDIO" />
+            </div>
             <span className="visual-caption">あなたの事業に、<br />ふさわしいデザインを。</span>
           </div>
           <div className="visual-bottom"><span>WEB PRODUCTION</span><span>01 — 2027</span></div>
@@ -120,7 +144,7 @@ export default function Home() {
           {services.map((service) => (
             <article className="service-card" key={service.number}>
               <span className="service-number">{service.number}</span>
-              <div className="service-icon">{service.number === "01" ? "✳" : service.number === "02" ? "▱" : "⌘"}</div>
+              <ServiceIcon number={service.number} />
               <h3>{service.title}</h3>
               <p>{service.text}</p>
             </article>
@@ -133,87 +157,87 @@ export default function Home() {
           <div><p className="eyebrow">制作イメージ</p><h2>制作サンプル<span>.</span></h2></div>
           <p>ホームページの仕上がりをイメージできるよう、<br />デザインサンプルをご紹介します。</p>
         </div>
-     <div className="works-feature">
-  <div className="device-showcase">
-    <div className="desktop-device">
-      <div className="desktop-screen">
-        <div className="browser-bar">
-          <span>● ● ●</span>
-          <span>RESET — PERSONAL TRAINING</span>
-          <span>↗</span>
-        </div>
-        <div className="reset-preview">
-          <div className="reset-nav">
-            RESET <span>PERSONAL TRAINING</span>
-            <span className="reset-menu">MENU　 ☰</span>
-          </div>
-          <div className="reset-content">
-            <p>CHANGE YOUR LIFE.</p>
-            <h3>新しい自分に、<br />出会うために。</h3>
-            <span>90日間のパーソナルトレーニング</span>
-            <div className="preview-button">プログラムについて　 →</div>
-          </div>
-          <div className="reset-bottom">TRAINING　 /　 NUTRITION　 /　 LIFESTYLE</div>
-        </div>
-      </div>
-      <div className="desktop-base"></div>
-    </div>
 
-    <div className="phone-device">
-      <div className="phone-frame">
-        <div className="phone-camera"></div>
-        <div className="phone-screen">
-          <div className="phone-status">
-            <span>9:41</span>
-            <span>●●●　▰</span>
+        <div className="works-feature">
+          <div className="device-showcase">
+            <div className="desktop-device">
+              <div className="desktop-screen">
+                <div className="browser-bar">
+                  <span>● ● ●</span>
+                  <span>RESET — PERSONAL TRAINING</span>
+                  <span>↗</span>
+                </div>
+                <div className="reset-preview">
+                  <div className="reset-nav">
+                    RESET <span>PERSONAL TRAINING</span>
+                    <span className="reset-menu">MENU　 ☰</span>
+                  </div>
+                  <div className="reset-content">
+                    <p>CHANGE YOUR LIFE.</p>
+                    <h3>新しい自分に、<br />出会うために。</h3>
+                    <span>90日間のパーソナルトレーニング</span>
+                    <div className="preview-button">プログラムについて　 →</div>
+                  </div>
+                  <div className="reset-bottom">TRAINING　 /　 NUTRITION　 /　 LIFESTYLE</div>
+                </div>
+              </div>
+              <div className="desktop-base"></div>
+            </div>
+
+            <div className="phone-device">
+              <div className="phone-frame">
+                <div className="phone-camera"></div>
+                <div className="phone-screen">
+                  <div className="phone-status">
+                    <span>9:41</span>
+                    <span>●●●　▰</span>
+                  </div>
+                  <div className="phone-nav">
+                    <strong>RESET</strong>
+                    <span>☰</span>
+                  </div>
+                  <div className="phone-hero">
+                    <span>PERSONAL TRAINING</span>
+                    <h3>新しい自分に、<br />出会うために。</h3>
+                    <p>理想の身体と、新しい習慣を。</p>
+                    <div className="phone-hero-mark">R</div>
+                  </div>
+                  <div className="phone-section">
+                    <span>OUR PROGRAM</span>
+                    <strong>90日間の卒業プログラム</strong>
+                    <p>身体づくりの知識を身につけ、自分で続けられる習慣へ。</p>
+                  </div>
+                  <div className="phone-section phone-price">
+                    <span>COURSE</span>
+                    <strong>PERSONAL PLAN</strong>
+                    <b>¥88,000</b>
+                    <small>90日間プログラム</small>
+                  </div>
+                  <div className="phone-cta">体験トレーニングはこちら　→</div>
+                </div>
+              </div>
+              <span className="phone-caption">SMARTPHONE VIEW</span>
+            </div>
           </div>
-          <div className="phone-nav">
-            <strong>RESET</strong>
-            <span>☰</span>
+
+          <div className="work-info">
+            <p className="eyebrow">制作サンプル 01</p>
+            <h3>RESET</h3>
+            <p className="work-description">
+              パーソナルトレーニング事業を想定したホームページ。
+              ブランドの世界観を表現しながら、サービス内容や料金、
+              体験案内まで分かりやすく整理したデザインです。
+            </p>
+            <div className="work-details">
+              <div><span>業種</span><strong>パーソナルトレーニング</strong></div>
+              <div><span>デザイン</span><strong>ブラック × ゴールド</strong></div>
+              <div><span>対応</span><strong>PC・スマートフォン</strong></div>
+              <div><span>構成</span><strong>サービス・料金・体験案内</strong></div>
+            </div>
+            <span className="work-tag">制作サンプル</span>
           </div>
-          <div className="phone-hero">
-            <span>PERSONAL TRAINING</span>
-            <h3>新しい自分に、<br />出会うために。</h3>
-            <p>理想の身体と、新しい習慣を。</p>
-            <div className="phone-hero-mark">R</div>
-          </div>
-          <div className="phone-section">
-            <span>OUR PROGRAM</span>
-            <strong>90日間の卒業プログラム</strong>
-            <p>身体づくりの知識を身につけ、自分で続けられる習慣へ。</p>
-          </div>
-          <div className="phone-section phone-price">
-            <span>COURSE</span>
-            <strong>PERSONAL PLAN</strong>
-            <b>¥88,000</b>
-            <small>90日間プログラム</small>
-          </div>
-          <div className="phone-cta">体験トレーニングはこちら　→</div>
         </div>
-      </div>
-      <span className="phone-caption">SMARTPHONE VIEW</span>
-    </div>
-  </div>
-
-  <div className="work-info">
-    <p className="eyebrow">制作サンプル 01</p>
-    <h3>RESET</h3>
-    <p className="work-description">
-      パーソナルトレーニング事業を想定したホームページ。
-      ブランドの世界観を表現しながら、サービス内容や料金、
-      体験案内まで分かりやすく整理したデザインです。
-    </p>
-    <div className="work-details">
-      <div><span>業種</span><strong>パーソナルトレーニング</strong></div>
-      <div><span>デザイン</span><strong>ブラック × ゴールド</strong></div>
-      <div><span>対応</span><strong>PC・スマートフォン</strong></div>
-      <div><span>構成</span><strong>サービス・料金・体験案内</strong></div>
-    </div>
-    <span className="work-tag">制作サンプル</span>
-  </div>
-</div>
-<p className="works-note">※画面は制作イメージです。実際の制作事例・表示内容とは異なる場合があります。</p>
-
+        <p className="works-note">※画面は制作イメージです。実際の制作事例・表示内容とは異なる場合があります。</p>
       </section>
 
       <section className="price section-pad" id="price">
@@ -271,7 +295,13 @@ export default function Home() {
       </section>
 
       <section className="about section-pad" id="about">
-        <div className="about-left"><p className="eyebrow">スタジオ紹介</p><h2>FORM STUDIO<span>.</span></h2><div className="about-mark">F.</div></div>
+        <div className="about-left">
+          <p className="eyebrow">スタジオ紹介</p>
+          <h2>FORM STUDIO<span>.</span></h2>
+          <div className="about-mark">
+            <img src="/fs-monogram.svg" alt="FORM STUDIO" />
+          </div>
+        </div>
         <div className="about-right">
           <p className="about-lead">事業の魅力を、<br />デザインの力で伝える。</p>
           <p>FORM STUDIOは、個人事業主様や小規模店舗様を中心に、ホームページの企画・デザイン・制作を行うWeb制作スタジオです。</p>
@@ -293,7 +323,10 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <a className="logo" href="#top"><span className="logo-mark">F.</span><span className="logo-name">FORM STUDIO</span></a>
+        <a className="logo" href="#top">
+          <img className="logo-symbol" src="/fs-monogram.svg" alt="FORM STUDIO" />
+          <span className="logo-name">FORM STUDIO</span>
+        </a>
         <p>あなたの事業に、伝わるデザインを。</p>
         <a href="#top">ページ上部へ ↑</a>
       </footer>
