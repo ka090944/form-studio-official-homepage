@@ -1478,3 +1478,157 @@ button, a {
     grid-template-columns: 70px 1fr;
   }
 }
+
+/* SMARTPHONE MOCKUP - SIZE FIX */
+
+.device-showcase {
+  align-items: center;
+  gap: 28px;
+}
+
+.desktop-device {
+  width: 70%;
+}
+
+.phone-device {
+  width: 158px;
+  flex-shrink: 0;
+}
+
+.phone-frame {
+  width: 158px;
+  height: 430px;
+  padding: 7px;
+  border-radius: 27px;
+  overflow: hidden;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 412px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.phone-status {
+  height: 24px;
+  padding: 8px 10px 3px;
+  font-size: 7px;
+}
+
+.phone-nav {
+  height: 35px;
+  padding: 7px 10px;
+}
+
+.phone-hero {
+  min-height: 135px;
+  height: 135px;
+  padding: 15px 10px;
+}
+
+.phone-hero h3 {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.phone-hero p {
+  margin-top: 5px;
+  font-size: 7px;
+}
+
+.phone-section {
+  padding: 10px;
+}
+
+.phone-section > span {
+  margin-bottom: 4px;
+}
+
+.phone-section strong {
+  font-size: 8px;
+}
+
+.phone-section p {
+  margin-top: 4px;
+  font-size: 6px;
+}
+
+.phone-price b {
+  margin-top: 3px;
+  font-size: 18px;
+}
+
+.phone-price small {
+  font-size: 6px;
+}
+
+.phone-cta {
+  margin: 8px;
+  padding: 8px 3px;
+  font-size: 7px;
+}
+
+@media (max-width: 640px) {
+  .device-showcase {
+    gap: 12px;
+  }
+
+  .desktop-device {
+    width: 66%;
+  }
+
+  .phone-device {
+    width: 120px;
+  }
+
+  .phone-frame {
+    width: 120px;
+    height: 340px;
+    padding: 5px;
+    border-radius: 21px;
+  }
+
+  .phone-screen {
+    height: 326px;
+    border-radius: 16px;
+  }
+
+  .phone-status {
+    height: 20px;
+  }
+
+  .phone-nav {
+    height: 30px;
+  }
+
+  .phone-hero {
+    min-height: 110px;
+    height: 110px;
+    padding: 12px 7px;
+  }
+
+  .phone-hero h3 {
+    font-size: 12px;
+    margin-top: 9px;
+  }
+
+  .phone-section {
+    padding: 7px;
+  }
+
+  .phone-section strong {
+    font-size: 7px;
+  }
+
+  .phone-price b {
+    font-size: 15px;
+  }
+
+  .phone-cta {
+    margin: 6px;
+    padding: 6px 2px;
+    font-size: 6px;
+  }
+}
