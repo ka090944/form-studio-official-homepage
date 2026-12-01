@@ -133,27 +133,87 @@ export default function Home() {
           <div><p className="eyebrow">制作イメージ</p><h2>制作サンプル<span>.</span></h2></div>
           <p>ホームページの仕上がりをイメージできるよう、<br />デザインサンプルをご紹介します。</p>
         </div>
-        <div className="works-feature">
-          <div className="work-browser">
-            <div className="browser-bar"><span>● ● ●</span><span>RESET — PERSONAL TRAINING</span><span>↗</span></div>
-            <div className="reset-preview">
-              <div className="reset-nav">RESET <span>PERSONAL TRAINING</span></div>
-              <div className="reset-content">
-                <p>CHANGE YOUR LIFE.</p>
-                <h3>新しい自分に、<br />出会うために。</h3>
-                <span>パーソナルトレーニング / 札幌</span>
-              </div>
-              <div className="reset-bottom">RESET — 90日間のプログラム</div>
-            </div>
-          </div>
-          <div className="work-info">
-            <p className="eyebrow">制作サンプル 01</p>
-            <h3>RESET</h3>
-            <p>パーソナルトレーニング事業を想定したブランドサイトのデザインイメージ。サービスの特徴や想いを、落ち着いたデザインで伝えます。</p>
-            <span className="work-tag">制作イメージ</span>
-          </div>
+     <div className="works-feature">
+  <div className="device-showcase">
+    <div className="desktop-device">
+      <div className="desktop-screen">
+        <div className="browser-bar">
+          <span>● ● ●</span>
+          <span>RESET — PERSONAL TRAINING</span>
+          <span>↗</span>
         </div>
-        <p className="works-note">※掲載画面はデザインサンプルです。実際の制作事例とは異なります。</p>
+        <div className="reset-preview">
+          <div className="reset-nav">
+            RESET <span>PERSONAL TRAINING</span>
+            <span className="reset-menu">MENU　 ☰</span>
+          </div>
+          <div className="reset-content">
+            <p>CHANGE YOUR LIFE.</p>
+            <h3>新しい自分に、<br />出会うために。</h3>
+            <span>90日間のパーソナルトレーニング</span>
+            <div className="preview-button">プログラムについて　 →</div>
+          </div>
+          <div className="reset-bottom">TRAINING　 /　 NUTRITION　 /　 LIFESTYLE</div>
+        </div>
+      </div>
+      <div className="desktop-base"></div>
+    </div>
+
+    <div className="phone-device">
+      <div className="phone-frame">
+        <div className="phone-camera"></div>
+        <div className="phone-screen">
+          <div className="phone-status">
+            <span>9:41</span>
+            <span>●●●　▰</span>
+          </div>
+          <div className="phone-nav">
+            <strong>RESET</strong>
+            <span>☰</span>
+          </div>
+          <div className="phone-hero">
+            <span>PERSONAL TRAINING</span>
+            <h3>新しい自分に、<br />出会うために。</h3>
+            <p>理想の身体と、新しい習慣を。</p>
+            <div className="phone-hero-mark">R</div>
+          </div>
+          <div className="phone-section">
+            <span>OUR PROGRAM</span>
+            <strong>90日間の卒業プログラム</strong>
+            <p>身体づくりの知識を身につけ、自分で続けられる習慣へ。</p>
+          </div>
+          <div className="phone-section phone-price">
+            <span>COURSE</span>
+            <strong>PERSONAL PLAN</strong>
+            <b>¥88,000</b>
+            <small>90日間プログラム</small>
+          </div>
+          <div className="phone-cta">体験トレーニングはこちら　→</div>
+        </div>
+      </div>
+      <span className="phone-caption">SMARTPHONE VIEW</span>
+    </div>
+  </div>
+
+  <div className="work-info">
+    <p className="eyebrow">制作サンプル 01</p>
+    <h3>RESET</h3>
+    <p className="work-description">
+      パーソナルトレーニング事業を想定したホームページ。
+      ブランドの世界観を表現しながら、サービス内容や料金、
+      体験案内まで分かりやすく整理したデザインです。
+    </p>
+    <div className="work-details">
+      <div><span>業種</span><strong>パーソナルトレーニング</strong></div>
+      <div><span>デザイン</span><strong>ブラック × ゴールド</strong></div>
+      <div><span>対応</span><strong>PC・スマートフォン</strong></div>
+      <div><span>構成</span><strong>サービス・料金・体験案内</strong></div>
+    </div>
+    <span className="work-tag">制作サンプル</span>
+  </div>
+</div>
+<p className="works-note">※画面は制作イメージです。実際の制作事例・表示内容とは異なる場合があります。</p>
+
       </section>
 
       <section className="price section-pad" id="price">
