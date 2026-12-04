@@ -988,3 +988,81 @@ button:disabled {
     font-size: 10px;
   }
 }
+
+/* Privacy Policy */
+.privacy-page {
+  min-height: 100vh;
+  padding: 150px 24px 100px;
+  background: #fff;
+  color: #222;
+}
+
+.privacy-inner {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.privacy-inner .section-label {
+  color: #a8793e;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  margin-bottom: 18px;
+}
+
+.privacy-inner h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-bottom: 35px;
+}
+
+.privacy-lead {
+  font-size: 15px;
+  line-height: 2.2;
+  margin-bottom: 65px;
+}
+
+.privacy-inner section {
+  margin-bottom: 42px;
+}
+
+.privacy-inner h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e0d9;
+}
+
+.privacy-inner section p,
+.privacy-inner li {
+  font-size: 14px;
+  line-height: 2.1;
+  color: #444;
+}
+
+.privacy-inner ul {
+  padding-left: 22px;
+  margin-top: 12px;
+}
+
+.privacy-date {
+  text-align: right;
+  color: #777;
+  font-size: 13px;
+  margin-top: 70px;
+}
+
+@media (max-width: 768px) {
+  .privacy-page {
+    padding: 110px 22px 70px;
+  }
+
+  .privacy-lead {
+    margin-bottom: 45px;
+  }
+
+  .privacy-inner section {
+    margin-bottom: 34px;
+  }
+}
