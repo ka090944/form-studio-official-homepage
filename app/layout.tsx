@@ -1,11 +1,17 @@
-
 import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FORM STUDIO | Web Design & Creative Studio",
+  title: "FORM STUDIO | Ideas into Form.",
   description:
-    "想いを、伝わるカタチに。FORM STUDIOは個人事業主様や小規模店舗様を中心に、事業の魅力を引き出すホームページを制作します。",
+    "札幌を拠点に全国対応。個人事業主・小規模店舗向けのホームページ企画、デザイン、制作を行うFORM STUDIO。",
+  metadataBase: new URL("https://form-studio-official-homepage.vercel.app"),
+  openGraph: {
+    title: "FORM STUDIO | Ideas into Form.",
+    description: "想いを、伝わるカタチへ。",
+    type: "website",
+    locale: "ja_JP",
+  },
 };
 
 export default function RootLayout({
