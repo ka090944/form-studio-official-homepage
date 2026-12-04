@@ -1,39 +1,39 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 
-type Page = "HOME" | "SERVICE" | "WORKS" | "ABOUT" | "CONTACT";
+type Page = "home" | "service" | "works" | "about" | "contact";
 
-const navItems: Page[] = [
-  "HOME",
-  "SERVICE",
-  "WORKS",
-  "ABOUT",
-  "CONTACT",
+const navigation: { id: Page; label: string }[] = [
+  { id: "home", label: "ホーム" },
+  { id: "service", label: "サービス・料金" },
+  { id: "works", label: "制作実績" },
+  { id: "about", label: "事業について" },
+  { id: "contact", label: "お問い合わせ" },
 ];
 
 const plans = [
   {
-    name: "シンプルプラン",
-    subtitle: "まずはホームページを持ちたい方へ",
+    name: "STARTER",
     price: "79,800",
-    pages: "1ページ",
-    features: ["オリジナルデザイン", "スマートフォン対応", "事業・サービス紹介", "料金・アクセス掲載", "基本SEO設定"],
+    description: "まずは必要な情報をまとめたホームページを。",
+    pages: "1ページ構成",
+    features: ["スマートフォン対応", "基本的なSEO設定", "お問い合わせ導線", "公開までのサポート"],
   },
   {
-    name: "スタンダードプラン",
-    subtitle: "事業の魅力をしっかり伝えたい方へ",
+    name: "STANDARD",
     price: "149,800",
-    pages: "約5ページ",
-    popular: true,
-    features: ["オリジナルデザイン", "スマートフォン対応", "サービス・料金ページ", "プロフィール・会社概要", "基本SEO設定"],
+    description: "サービス内容や強みをしっかり伝えたい方に。",
+    pages: "約5ページ構成",
+    features: ["スマートフォン対応", "基本的なSEO設定", "お問い合わせフォーム", "ページ構成・デザイン設計", "公開後のサポート"],
+    recommended: true,
   },
   {
-    name: "プレミアムプラン",
-    subtitle: "ブランドの世界観まで作り込みたい方へ",
+    name: "PREMIUM",
     price: "228,000",
-    pages: "7〜10ページ",
-    features: ["オーダーメイドデザイン", "スマートフォン対応", "ブランド設計・構成提案", "実績・よくある質問の掲載", "SEO・SNS連携設定"],
+    description: "ブランドの魅力を細部まで表現したい方に。",
+    pages: "7〜10ページ構成",
+    features: ["スマートフォン対応", "SEOを考慮した設計", "お問い合わせフォーム", "オリジナルデザイン", "アニメーション演出", "公開後のサポート"],
   },
 ];
 
@@ -41,454 +41,318 @@ const services = [
   {
     number: "01",
     title: "ホームページ制作",
-    text: "事業やお店の魅力が伝わる、見やすく洗練されたホームページを制作します。",
+    text: "事業やサービスの魅力が伝わる、オリジナルのホームページを制作します。",
   },
   {
     number: "02",
     title: "スマートフォン対応",
-    text: "スマートフォン・タブレット・パソコンなど、画面に合わせて見やすく表示します。",
+    text: "スマートフォン・タブレット・パソコン、それぞれの画面に合わせて見やすく整えます。",
   },
   {
     number: "03",
-    title: "企画・構成のご提案",
-    text: "掲載内容やページ構成を整理し、目的に合ったホームページをご提案します。",
+    title: "公開・運用サポート",
+    text: "ホームページの公開から、公開後の更新や管理までサポートします。",
   },
 ];
 
 const steps = [
-  { number: "01", title: "ご相談・ヒアリング", text: "事業内容や制作の目的、ご希望のイメージをお聞きします。" },
-  { number: "02", title: "構成・デザイン制作", text: "掲載内容を整理し、ページ構成とデザインを作成します。" },
-  { number: "03", title: "ご確認・修正", text: "仕上がりをご確認いただき、ご要望に合わせて調整します。" },
-  { number: "04", title: "公開・納品", text: "最終確認後、ホームページを公開して納品します。" },
-];
-
-const options = [
-  ["追加ページ", "¥11,000〜"],
-  ["お問い合わせフォーム", "¥15,000〜"],
-  ["予約フォーム連携", "¥22,000〜"],
-  ["ブログ機能", "¥33,000〜"],
-  ["ロゴ制作", "¥22,000〜"],
-  ["アクセス解析設定", "¥5,500〜"],
-];
-
-const maintenance = [
-  ["サーバー管理", "月額 ¥2,200"],
-  ["基本保守", "月額 ¥3,300〜"],
-  ["運用サポート", "月額 ¥5,500〜"],
+  ["01", "お問い合わせ", "まずはご希望やお悩みをお聞かせください。"],
+  ["02", "ヒアリング・お見積もり", "目的や必要な機能を確認し、制作内容をご提案します。"],
+  ["03", "デザイン・制作", "内容を確認いただきながら、ホームページを制作します。"],
+  ["04", "確認・修正", "表示や文章などを確認し、必要な調整を行います。"],
+  ["05", "公開・納品", "最終確認後、ホームページを公開します。"],
 ];
 
 export default function Home() {
-  const [page, setPage] = useState<Page>("HOME");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [formMessage, setFormMessage] = useState("");
+  const [currentPage, setCurrentPage] = useState<Page>("home");
 
-  function navigate(next: Page) {
-    setMenuOpen(false);
-    if (next === page) return;
-    setPage(next);
-    setFormMessage("");
+  const navigate = (page: Page) => {
+    setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  async function submitContact(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSending(true);
-    setFormMessage("");
-
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(formData.entries())),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.error || "送信できませんでした。");
-      }
-
-      form.reset();
-      setFormMessage("お問い合わせを受け付けました。ありがとうございます。");
-    } catch (error) {
-      setFormMessage(
-        error instanceof Error
-          ? error.message
-          : "送信に失敗しました。時間をおいて再度お試しください。"
-      );
-    } finally {
-      setSending(false);
-    }
-  }
+  };
 
   return (
-    <main className="site-shell">
+    <main>
       <header className="site-header">
-        <button className="brand" onClick={() => navigate("HOME")} aria-label="FORM STUDIO HOME">
-          <span className="brand-symbol">
-            <img src="/fs-monogram.svg" alt="" />
-          </span>
-          <span className="brand-word">FORM STUDIO</span>
+        <button className="brand" onClick={() => navigate("home")} aria-label="ホームへ戻る">
+          <img src="/fs-monogram.svg" alt="FORM STUDIO" />
+          <span>FORM STUDIO</span>
         </button>
 
-        <button
-          className={`menu-toggle ${menuOpen ? "is-open" : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="メニューを開く"
-          aria-expanded={menuOpen}
-        >
-          <span />
-          <span />
-        </button>
-
-        <nav className={`main-nav ${menuOpen ? "nav-open" : ""}`}>
-          {navItems.map((item, index) => (
+        <nav className="main-nav">
+          {navigation.map((item) => (
             <button
-              key={item}
-              className={page === item ? "nav-item active" : "nav-item"}
-              onClick={() => navigate(item)}
+              key={item.id}
+              className={currentPage === item.id ? "nav-link active" : "nav-link"}
+              onClick={() => navigate(item.id)}
             >
-              <span className="nav-index">0{index + 1}</span>
-              {item}
+              {item.label}
             </button>
           ))}
         </nav>
 
-        <button className="header-cta" onClick={() => navigate("CONTACT")}>
-          お問い合わせ <span>↗</span>
+        <button className="header-contact" onClick={() => navigate("contact")}>
+          相談してみる <span>↗</span>
         </button>
       </header>
 
-      <div className="page-progress">
-        <span>FORM STUDIO</span>
-        <i />
-        <span>{page}</span>
-      </div>
-
-      <div className="page-view" key={page}>
-        {page === "HOME" && (
+      <div key={currentPage} className="page-content">
+        {currentPage === "home" && (
           <>
             <section className="hero">
               <div className="hero-copy">
-                <p className="eyebrow reveal">WEB DESIGN & DEVELOPMENT</p>
-                <h1 className="hero-heading reveal delay-1">
-                  Ideas into
+                <p className="eyebrow">札幌を拠点に、全国対応</p>
+                <h1>
+                  想いを、
                   <br />
-                  <em>Form.</em>
+                  伝わるカタチへ。
                 </h1>
-                <p className="hero-japanese reveal delay-2">
-                  想いを、伝わるカタチへ。
-                </p>
-                <p className="hero-description reveal delay-3">
-                  あなたの事業の魅力を、もっと多くの人へ。
+                <p className="hero-description">
+                  事業の魅力を整理し、必要な人へ届ける。
                   <br />
-                  シンプルで美しく、伝わりやすいホームページを。
+                  FORM STUDIOは、伝わるホームページを制作します。
                 </p>
-                <button className="line-link reveal delay-3" onClick={() => navigate("SERVICE")}>
-                  サービスを見る <span>↗</span>
-                </button>
-              </div>
-
-              <div className="hero-art" aria-label="FORM STUDIO brand visual">
-                <div className="art-top">
-                  <span>FORM STUDIO</span>
-                  <span>EST. 2027</span>
-                </div>
-                <div className="art-center">
-                  <div className="art-orbit orbit-one" />
-                  <div className="art-orbit orbit-two" />
-                  <img src="/fs-monogram.svg" alt="FORM STUDIO" className="hero-logo-draw" />
-                  <span className="art-caption">DESIGN WITH PURPOSE</span>
-                </div>
-                <div className="art-bottom">
-                  <span>WEB DESIGN</span>
-                  <span>札幌 / JAPAN</span>
+                <div className="hero-actions">
+                  <button className="button-primary" onClick={() => navigate("contact")}>
+                    制作について相談する <span>↗</span>
+                  </button>
+                  <button className="button-text" onClick={() => navigate("service")}>
+                    サービスを見る <span>→</span>
+                  </button>
                 </div>
               </div>
 
-              <div className="hero-side-note">SAPPORO — JAPAN / AVAILABLE NATIONWIDE</div>
-              <div className="scroll-cue"><span /> SCROLL TO EXPLORE</div>
+              <div className="hero-visual">
+                <div className="hero-orbit orbit-one" />
+                <div className="hero-orbit orbit-two" />
+                <div className="hero-mark">
+                  <img src="/fs-monogram.svg" alt="" />
+                </div>
+                <p className="visual-caption">DESIGN WITH PURPOSE</p>
+                <span className="visual-number">FS — 01</span>
+              </div>
+
+              <div className="hero-bottom">
+                <span>WEB DESIGN / DEVELOPMENT</span>
+                <span>SCROLL TO EXPLORE ↓</span>
+              </div>
             </section>
 
-            <section className="philosophy section-wrap">
-              <div className="section-kicker">01 / PHILOSOPHY</div>
-              <div className="philosophy-content">
+            <section className="intro-section section-pad">
+              <div className="section-label">01 / 私たちについて</div>
+              <div className="intro-content">
                 <h2>
-                  ただ作るだけではなく、
+                  ホームページは、
                   <br />
-                  <span>伝わるホームページ</span>を。
+                  事業の価値を伝える場所。
                 </h2>
                 <p>
-                  ホームページは、事業の第一印象をつくる大切な場所。
-                  FORM STUDIOは、デザインの美しさだけでなく、
-                  伝えたい想いや価値が届くホームページを制作します。
+                  どれだけ良いサービスでも、その魅力が伝わらなければ選ばれません。
+                  FORM STUDIOは、見た目の美しさだけではなく、
+                  事業の強みや想いがきちんと伝わるホームページを目指します。
                 </p>
-                <div className="philosophy-tags">
-                  <span>DESIGN</span><b>×</b><span>COMMUNICATION</span><b>×</b><span>VALUE</span>
-                </div>
+                <button className="button-text" onClick={() => navigate("about")}>
+                  FORM STUDIOについて <span>→</span>
+                </button>
               </div>
             </section>
 
-            <section className="home-services section-wrap">
-              <SectionHeading number="02" kicker="WHAT WE DO" title="Our Service" />
+            <section className="service-preview section-pad">
+              <div className="section-heading">
+                <div>
+                  <div className="section-label">02 / サービス</div>
+                  <h2>できること</h2>
+                </div>
+                <button className="button-text" onClick={() => navigate("service")}>
+                  サービス・料金を見る <span>→</span>
+                </button>
+              </div>
               <div className="service-grid">
                 {services.map((service) => (
                   <article className="service-card" key={service.number}>
-                    <span className="service-card-number">{service.number}</span>
-                    <div className="service-card-icon">
-                      {service.number === "01" ? "↗" : service.number === "02" ? "▯" : "⌘"}
-                    </div>
+                    <span>{service.number}</span>
+                    <h3>{service.title}</h3>
+                    <p>{service.text}</p>
+                    <span className="card-arrow">↗</span>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="works-preview section-pad">
+              <div className="section-label">03 / 制作実績</div>
+              <div className="works-empty">
+                <span className="empty-mark">FS</span>
+                <h2>制作実績</h2>
+                <p>公開可能な制作実績を、順次掲載していきます。</p>
+                <button className="button-text" onClick={() => navigate("works")}>
+                  制作実績を見る <span>→</span>
+                </button>
+              </div>
+            </section>
+
+            <ContactBanner onClick={() => navigate("contact")} />
+          </>
+        )}
+
+        {currentPage === "service" && (
+          <PageHero number="01" title="サービス・料金" subtitle="SERVICE & PRICE">
+            <p>目的やご希望に合わせて、最適なホームページをご提案します。</p>
+          </PageHero>
+        )}
+
+        {currentPage === "service" && (
+          <>
+            <section className="section-pad service-detail">
+              <div className="section-label">制作内容</div>
+              <div className="service-grid">
+                {services.map((service) => (
+                  <article className="service-card" key={service.number}>
+                    <span>{service.number}</span>
                     <h3>{service.title}</h3>
                     <p>{service.text}</p>
                   </article>
                 ))}
               </div>
-              <button className="line-link" onClick={() => navigate("SERVICE")}>
-                サービス詳細 <span>↗</span>
-              </button>
             </section>
 
-            <section className="home-works section-wrap">
-              <SectionHeading number="03" kicker="SELECTED PROJECTS" title="Works" />
-              <div className="works-coming">
-                <span>PROJECT ARCHIVE</span>
-                <h3>Quality over quantity.</h3>
-                <p>公開許可をいただいた実案件のみ、制作実績として掲載します。</p>
-                <button className="line-link" onClick={() => navigate("WORKS")}>
-                  制作実績を見る <span>↗</span>
-                </button>
-              </div>
-            </section>
-
-            <ContactBanner onClick={() => navigate("CONTACT")} />
-          </>
-        )}
-
-        {page === "SERVICE" && (
-          <>
-            <PageHero number="01" kicker="WHAT WE DO" title="Our Service" subtitle="目的に合わせた設計とデザインで、事業の魅力を伝えるホームページを。" />
-
-            <section className="section-wrap service-detail">
-              <div className="section-kicker">OUR SERVICES</div>
-              {services.map((service) => (
-                <article className="service-detail-row" key={service.number}>
-                  <span>{service.number}</span>
-                  <div><h2>{service.title}</h2><p>{service.text}</p></div>
-                  <b>↗</b>
-                </article>
-              ))}
-            </section>
-
-            <section className="section-wrap pricing-section">
-              <SectionHeading number="02" kicker="PRODUCTION PRICE" title="Pricing" />
-              <p className="section-intro">目的や必要なページ数に合わせて、最適なプランをお選びいただけます。</p>
-              <div className="plan-grid">
+            <section className="section-pad pricing-section">
+              <div className="section-label">制作プラン</div>
+              <h2>料金プラン</h2>
+              <p className="section-lead">ご希望の内容に合わせて、柔軟にご提案します。</p>
+              <div className="pricing-grid">
                 {plans.map((plan) => (
-                  <article className={`plan-card ${plan.popular ? "plan-popular" : ""}`} key={plan.name}>
-                    {plan.popular && <span className="popular-label">RECOMMENDED</span>}
+                  <article className={`price-card ${plan.recommended ? "recommended" : ""}`} key={plan.name}>
+                    {plan.recommended && <div className="recommend-label">おすすめ</div>}
                     <p className="plan-name">{plan.name}</p>
-                    <p className="plan-subtitle">{plan.subtitle}</p>
-                    <p className="plan-price"><small>¥</small>{plan.price}<span>〜</span></p>
-                    <p className="plan-tax">税込・制作費</p>
-                    <div className="plan-pages">{plan.pages}</div>
-                    <ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-                    <button className="plan-link" onClick={() => navigate("CONTACT")}>このプランについて相談 <span>↗</span></button>
+                    <h3>{plan.pages}</h3>
+                    <p className="plan-description">{plan.description}</p>
+                    <div className="price">
+                      <span>¥</span>{plan.price}<small>（税込）</small>
+                    </div>
+                    <div className="price-divider" />
+                    <ul>
+                      {plan.features.map((feature) => <li key={feature}>{feature}</li>)}
+                    </ul>
+                    <button className="button-primary full-button" onClick={() => navigate("contact")}>
+                      このプランについて相談する
+                    </button>
                   </article>
                 ))}
               </div>
-
-              <div className="option-area">
-                <div className="section-kicker">OPTION MENU</div>
-                <h3>追加オプション</h3>
-                <div className="option-list">
-                  {options.map(([name, price]) => (
-                    <div className="option-row" key={name}><span>{name}</span><strong>{price}</strong></div>
-                  ))}
-                </div>
-                <p className="fine-print">
-                  ※掲載価格は税込の目安です。内容・ページ数・機能により正式なお見積もりをいたします。
-                  ドメイン・外部サービス等の費用は別途必要となる場合があります。
-                </p>
-              </div>
-
-              <div className="maintenance-area">
-                <div>
-                  <div className="section-kicker">AFTER SUPPORT</div>
-                  <h3>運用・管理サポート</h3>
-                  <p>公開後も安心してホームページを運用できるよう、管理や更新をサポートします。</p>
-                </div>
-                <div className="maintenance-list">
-                  {maintenance.map(([name, price]) => (
-                    <div className="option-row" key={name}><span>{name}</span><strong>{price}</strong></div>
-                  ))}
-                </div>
-              </div>
+              <p className="price-note">※内容やページ数によって料金が変動する場合があります。正式なお見積もりをご案内します。</p>
             </section>
 
-            <section className="section-wrap flow-section">
-              <SectionHeading number="03" kicker="PRODUCTION FLOW" title="How We Work" />
-              <div className="flow-list">
-                {steps.map((step) => (
-                  <article className="flow-row" key={step.number}>
-                    <span>{step.number}</span>
-                    <h3>{step.title}</h3>
-                    <p>{step.text}</p>
-                    <b>↗</b>
-                  </article>
+            <section className="section-pad">
+              <div className="section-label">制作の流れ</div>
+              <h2>ご依頼から公開まで</h2>
+              <div className="steps-list">
+                {steps.map(([number, title, description]) => (
+                  <div className="step-row" key={number}>
+                    <span>{number}</span>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
                 ))}
               </div>
             </section>
-            <ContactBanner onClick={() => navigate("CONTACT")} />
+            <ContactBanner onClick={() => navigate("contact")} />
           </>
         )}
 
-        {page === "WORKS" && (
+        {currentPage === "works" && (
           <>
-            <PageHero number="02" kicker="SELECTED PROJECTS" title="Our Works" subtitle="一つひとつの事業に向き合い、丁寧に制作します。" />
-            <section className="section-wrap works-page-content">
-              <div className="works-empty">
-                <span className="section-kicker">PROJECT ARCHIVE / 2027</span>
-                <div className="works-empty-mark">FS</div>
-                <h2>Every project<br /><em>has a story.</em></h2>
-                <p>
-                  FORM STUDIOの制作実績は、公開許可をいただいた実案件のみ掲載します。
-                  新しいプロジェクトを順次ご紹介していきます。
-                </p>
-              </div>
+            <PageHero number="02" title="制作実績" subtitle="OUR WORKS">
+              <p>実際に制作したホームページをご紹介します。</p>
+            </PageHero>
+            <section className="section-pad works-empty-page">
+              <div className="empty-mark">FS</div>
+              <h2>現在、掲載準備中です。</h2>
+              <p>公開可能な制作実績が整い次第、こちらに掲載します。</p>
             </section>
-            <ContactBanner onClick={() => navigate("CONTACT")} />
+            <ContactBanner onClick={() => navigate("contact")} />
           </>
         )}
 
-        {page === "ABOUT" && (
+        {currentPage === "about" && (
           <>
-            <PageHero number="03" kicker="WHO WE ARE" title="About Us" subtitle="事業の魅力を、デザインの力で伝える。" />
-            <section className="section-wrap about-page">
-              <div className="about-statement">
-                <div className="section-kicker">OUR PHILOSOPHY</div>
-                <h2>Make your<br /><em>vision visible.</em></h2>
-                <p>
-                  FORM STUDIOは、個人事業主様や小規模店舗様を中心に、
-                  ホームページの企画・デザイン・制作を行うWeb制作スタジオです。
-                </p>
-                <p>
-                  大切にしているのは、見た目の美しさと、伝えたい情報の分かりやすさ。
-                  お客様の事業に寄り添い、その魅力が伝わるホームページを形にします。
-                </p>
-              </div>
-              <div className="about-profile">
-                <div className="section-kicker">STUDIO PROFILE</div>
-                {[
-                  ["名称", "FORM STUDIO"],
-                  ["代表", "渡邊 魁"],
-                  ["拠点", "北海道札幌市"],
-                  ["事業内容", "ホームページ企画・デザイン・制作"],
-                  ["対応エリア", "札幌を中心に全国対応"],
-                ].map(([label, value]) => (
-                  <div className="profile-row" key={label}><span>{label}</span><strong>{value}</strong></div>
-                ))}
+            <PageHero number="03" title="事業について" subtitle="ABOUT FORM STUDIO">
+              <p>伝えることに向き合い、事業の成長を支えるホームページを。</p>
+            </PageHero>
+            <section className="section-pad about-message">
+              <div className="section-label">大切にしていること</div>
+              <h2>
+                見た目だけではなく、
+                <br />
+                伝わることを大切に。
+              </h2>
+              <p>
+                FORM STUDIOは、札幌を拠点に全国の個人事業主・小規模事業者を対象とした
+                ホームページ制作を行っています。
+                お客様の事業内容や強みを丁寧に整理し、見る人に伝わる構成とデザインを形にします。
+              </p>
+            </section>
+            <section className="section-pad profile-section">
+              <div className="section-label">事業概要</div>
+              <div className="profile-table">
+                <div><span>屋号</span><strong>FORM STUDIO</strong></div>
+                <div><span>事業内容</span><strong>ホームページ企画・デザイン・制作</strong></div>
+                <div><span>所在地</span><strong>北海道札幌市</strong></div>
+                <div><span>対応地域</span><strong>全国対応</strong></div>
               </div>
             </section>
-            <ContactBanner onClick={() => navigate("CONTACT")} />
+            <ContactBanner onClick={() => navigate("contact")} />
           </>
         )}
 
-        {page === "CONTACT" && (
+        {currentPage === "contact" && (
           <>
-            <PageHero number="04" kicker="GET IN TOUCH" title="Contact" subtitle="ホームページ制作のご相談・お見積もりはこちら。" />
-            <section className="section-wrap contact-section">
-              <div className="contact-intro">
-                <div className="section-kicker">LET'S TALK</div>
-                <h2>Let's create<br /><em>something meaningful.</em></h2>
-                <p>制作のご相談、お見積もりなど、お気軽にお問い合わせください。</p>
-                <p>内容を確認のうえ、メールにてご連絡いたします。</p>
-              </div>
-
-              <form className="contact-form" onSubmit={submitContact}>
-                <label>お名前 <span>必須</span>
-                  <input name="name" required maxLength={100} placeholder="山田 太郎" />
-                </label>
-                <label>メールアドレス <span>必須</span>
-                  <input name="email" type="email" required maxLength={254} placeholder="example@email.com" />
-                </label>
-                <label>会社名・店舗名
-                  <input name="company" maxLength={150} placeholder="会社名・店舗名（任意）" />
-                </label>
-                <label>お問い合わせ内容 <span>必須</span>
-                  <select name="category" required defaultValue="">
-                    <option value="" disabled>選択してください</option>
-                    <option value="ホームページ制作">ホームページ制作</option>
-                    <option value="お見積もり">お見積もり</option>
-                    <option value="リニューアル">リニューアル</option>
-                    <option value="その他">その他</option>
-                  </select>
-                </label>
-                <label>ご相談内容 <span>必須</span>
-                  <textarea name="message" required minLength={10} maxLength={5000} rows={6} placeholder="ご相談内容をご記入ください。" />
-                </label>
-
-                <div className="privacy-field">
-                  <label className="privacy-check">
-                    <input type="checkbox" name="privacy" value="同意する" required />
-                    <span>個人情報の取り扱いに同意する</span>
-                  </label>
-                  <p>送信いただいた情報は、お問い合わせへの対応以外の目的には使用しません。</p>
-                </div>
-
-                <div className="form-honey" aria-hidden="true">
-                  <label>この欄は入力しないでください<input name="website" tabIndex={-1} autoComplete="off" /></label>
-                </div>
-
-                <button className="submit-button" type="submit" disabled={sending}>
-                  {sending ? "SENDING..." : "SEND MESSAGE"} <span>↗</span>
-                </button>
-                {formMessage && <p className="form-feedback" role="status">{formMessage}</p>}
-              </form>
-            </section>
+            <PageHero number="04" title="お問い合わせ" subtitle="CONTACT">
+              <p>ホームページ制作のご相談・お見積もりなど、お気軽にご連絡ください。</p>
+            </PageHero>
+            <ContactForm />
           </>
         )}
       </div>
 
       <footer className="site-footer">
-        <div className="footer-main">
-          <button className="footer-brand" onClick={() => navigate("HOME")}>
-            <img src="/fs-monogram.svg" alt="" />
-            <span>FORM STUDIO</span>
-          </button>
-          <p>Ideas into Form.</p>
-          <button className="footer-top" onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); }}>
-            BACK TO TOP ↑
-          </button>
+        <div className="footer-top">
+          <div>
+            <img src="/fs-monogram.svg" alt="FORM STUDIO" />
+            <p className="footer-brand">FORM STUDIO</p>
+            <p className="footer-caption">想いを、伝わるカタチへ。</p>
+          </div>
+          <div className="footer-links">
+            {navigation.map((item) => (
+              <button key={item.id} onClick={() => navigate(item.id)}>{item.label}</button>
+            ))}
+          </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} FORM STUDIO</span>
-          <span>WEB DESIGN & DEVELOPMENT / SAPPORO, JAPAN</span>
+          <span>© 2027 FORM STUDIO</span>
+          <button onClick={() => navigate("home")}>ページの先頭へ ↑</button>
         </div>
       </footer>
     </main>
   );
 }
 
-function SectionHeading({ number, kicker, title }: { number: string; kicker: string; title: string }) {
-  return (
-    <div className="section-heading">
-      <div className="section-kicker">{number} / {kicker}</div>
-      <h2>{title}<span>.</span></h2>
-    </div>
-  );
-}
-
-function PageHero({ number, kicker, title, subtitle }: { number: string; kicker: string; title: string; subtitle: string }) {
+function PageHero({
+  number,
+  title,
+  subtitle,
+  children,
+}: {
+  number: string;
+  title: string;
+  subtitle: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="page-hero">
-      <div className="section-kicker">{number} / {kicker}</div>
+      <p className="eyebrow">{subtitle} / {number}</p>
       <h1>{title}</h1>
-      <p>{subtitle}</p>
-      <div className="page-hero-line" />
+      <div className="page-hero-description">{children}</div>
     </section>
   );
 }
@@ -496,10 +360,73 @@ function PageHero({ number, kicker, title, subtitle }: { number: string; kicker:
 function ContactBanner({ onClick }: { onClick: () => void }) {
   return (
     <section className="contact-banner">
-      <div className="section-kicker">HAVE A PROJECT IN MIND?</div>
-      <h2>あなたの事業に、<br /><em>新しいカタチを。</em></h2>
-      <p>まずはお気軽にご相談ください。</p>
-      <button onClick={onClick}>CONTACT US <span>↗</span></button>
+      <p className="eyebrow">CONTACT</p>
+      <h2>ホームページ制作のご相談はこちら。</h2>
+      <p>ご相談・お見積もりはお気軽にお問い合わせください。</p>
+      <button className="button-light" onClick={onClick}>お問い合わせ <span>↗</span></button>
+    </section>
+  );
+}
+
+function ContactForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [result, setResult] = useState("");
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSending(true);
+    setResult("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, company, message }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "送信に失敗しました。");
+
+      setResult("お問い合わせを送信しました。ありがとうございます。");
+      setName("");
+      setEmail("");
+      setCompany("");
+      setMessage("");
+    } catch (error) {
+      setResult(error instanceof Error ? error.message : "送信に失敗しました。");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <section className="section-pad contact-form-section">
+      <form className="contact-form" onSubmit={handleSubmit}>
+        <label>
+          お名前 <span>必須</span>
+          <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="例：山田 太郎" />
+        </label>
+        <label>
+          メールアドレス <span>必須</span>
+          <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="例：info@example.com" />
+        </label>
+        <label>
+          会社名・屋号
+          <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="任意" />
+        </label>
+        <label>
+          ご相談内容 <span>必須</span>
+          <textarea required rows={7} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="制作したいホームページの内容やご相談事項をご記入ください。" />
+        </label>
+        <button className="button-primary submit-button" type="submit" disabled={sending}>
+          {sending ? "送信中..." : "お問い合わせを送信する"} <span>↗</span>
+        </button>
+        {result && <p className="form-result" role="status">{result}</p>}
+      </form>
     </section>
   );
 }
