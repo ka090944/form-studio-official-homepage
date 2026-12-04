@@ -4,7 +4,13 @@ import { useState, type FormEvent } from "react";
 
 type Page = "HOME" | "SERVICE" | "WORKS" | "ABOUT" | "CONTACT";
 
-const navItems: Page[] = ["HOME", "SERVICE", "WORKS", "ABOUT", "CONTACT"];
+const navItems: Page[] = [
+  "HOME",
+  "SERVICE",
+  "WORKS",
+  "ABOUT",
+  "CONTACT",
+];
 
 const plans = [
   {
