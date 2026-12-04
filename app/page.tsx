@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -328,6 +329,11 @@ export default function Home() {
             ))}
           </div>
         </div>
+
+        <div className="footer-policy">
+          <a href="/privacy">プライバシーポリシー</a>
+        </div>
+
         <div className="footer-bottom">
           <span>© 2027 FORM STUDIO</span>
           <button onClick={() => navigate("home")}>ページの先頭へ ↑</button>
