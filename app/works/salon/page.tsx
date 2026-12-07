@@ -1,609 +1,532 @@
 
-import type { Metadata } from "next";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Lueur Beauty Studio｜美容サロン制作サンプル",
-  description:
-    "美容サロン向けホームページのデザイン制作サンプル。FORM STUDIO。",
-};
+export default function SalonPage() {
+  const menus = [
+    {
+      name: "フェイシャルケア",
+      description: "肌の状態に合わせた丁寧なフェイシャルケア。",
+      price: "¥8,800〜",
+      time: "60分",
+    },
+    {
+      name: "ボディトリートメント",
+      description: "心と身体をゆっくり整えるリラクゼーション。",
+      price: "¥11,000〜",
+      time: "90分",
+    },
+    {
+      name: "スペシャルコース",
+      description: "お悩みに合わせた特別なトータルケア。",
+      price: "¥15,400〜",
+      time: "120分",
+    },
+  ];
 
-const menuItems = [
-  {
-    name: "フェイシャルケア",
-    english: "FACIAL CARE",
-    price: "¥8,800〜",
-    description: "肌の状態に合わせた丁寧なフェイシャルケア。",
-  },
-  {
-    name: "ボディトリートメント",
-    english: "BODY TREATMENT",
-    price: "¥11,000〜",
-    description: "心と身体をゆっくり整えるボディケア。",
-  },
-  {
-    name: "スペシャルコース",
-    english: "SPECIAL COURSE",
-    price: "¥15,000〜",
-    description: "自分へのご褒美に、特別なひとときを。",
-  },
-];
-
-export default function SalonSample() {
   return (
-    <main className="salon-site">
-      <div className="sample-notice">
-        FORM STUDIO｜架空店舗を使用したホームページ制作サンプル
-      </div>
-
-      <header className="salon-header">
-        <a href="#top" className="salon-logo">
-          <span>Lueur</span>
-          <small>BEAUTY STUDIO</small>
+    <main className="salon">
+      <header className="header">
+        <a href="#top" className="logo">
+          Lueur <span>BEAUTY STUDIO</span>
         </a>
-
         <nav>
           <a href="#concept">CONCEPT</a>
           <a href="#menu">MENU</a>
-          <a href="#staff">STAFF</a>
           <a href="#access">ACCESS</a>
+          <a href="#contact" className="nav-button">ご予約・お問い合わせ</a>
         </nav>
-
-        <a className="salon-header-cta" href="/">
-          CONTACT ↗
-        </a>
       </header>
 
-      <section className="salon-hero" id="top">
-        <div className="salon-hero-image" />
-        <div className="salon-hero-content">
-          <p className="salon-eyebrow">A MOMENT JUST FOR YOU</p>
+      <section className="hero" id="top">
+        <div className="hero-content">
+          <p className="eyebrow">A MOMENT FOR YOURSELF</p>
           <h1>
-            美しさを、
+            自分を大切にする、
             <br />
-            ゆっくり育てる。
+            特別なひとときを。
           </h1>
-          <p>
-            日常から少し離れて、
+          <p className="hero-text">
+            日常から少し離れて、心と身体を整える。
             <br />
-            自分自身を大切にする時間を。
+            あなた本来の美しさを引き出すプライベートサロン。
           </p>
-          <a href="#concept" className="salon-button">
-            サロンについて <span>→</span>
+          <a href="#menu" className="primary-button">
+            メニューを見る
           </a>
         </div>
-        <span className="salon-hero-number">01 — 05</span>
       </section>
 
-      <section className="salon-concept" id="concept">
-        <p className="salon-eyebrow">OUR CONCEPT</p>
-        <h2>
-          自分を大切にすることから、
+      <section className="concept section" id="concept">
+        <p className="eyebrow">OUR CONCEPT</p>
+        <h2>美しさは、心地よさから。</h2>
+        <p className="section-text">
+          Lueur Beauty Studioは、一人ひとりのお客様に寄り添う
+          プライベートビューティーサロンです。
           <br />
-          美しさは始まる。
-        </h2>
-        <p>
-          Lueur Beauty Studioは、日々頑張るあなたが
-          自分自身と向き合える場所を目指した美容サロンです。
-          一人ひとりに寄り添い、心地よい時間をご提案します。
+          忙しい毎日の中で、自分自身と向き合う時間を。
+          <br />
+          落ち着いた空間と丁寧な施術で、心まで満たされる時間をお届けします。
         </p>
+        <div className="concept-image" />
       </section>
 
-      <section className="salon-menu" id="menu">
-        <div className="salon-section-heading">
-          <div>
-            <p className="salon-eyebrow">TREATMENT MENU</p>
-            <h2>メニュー・料金</h2>
-          </div>
-          <span>心と身体を整える、特別な時間。</span>
-        </div>
+      <section className="menu-section section" id="menu">
+        <p className="eyebrow">TREATMENT MENU</p>
+        <h2>MENU</h2>
+        <p className="section-text">
+          お客様のお悩みやご希望に合わせたメニューをご用意しています。
+        </p>
 
-        <div className="salon-menu-grid">
-          {menuItems.map((item, index) => (
-            <article className="salon-menu-card" key={item.name}>
-              <span className="salon-menu-number">0{index + 1}</span>
-              <p>{item.english}</p>
-              <h3>{item.name}</h3>
-              <span className="salon-menu-price">{item.price}</span>
-              <div className="salon-menu-line" />
-              <p className="salon-menu-description">{item.description}</p>
+        <div className="menu-grid">
+          {menus.map((menu) => (
+            <article className="menu-card" key={menu.name}>
+              <div className="menu-line" />
+              <h3>{menu.name}</h3>
+              <p>{menu.description}</p>
+              <div className="menu-bottom">
+                <span>{menu.time}</span>
+                <strong>{menu.price}</strong>
+              </div>
             </article>
           ))}
         </div>
-        <p className="salon-small-note">
-          ※掲載しているメニュー・料金はデザイン確認用のサンプルです。
-        </p>
+        <p className="note">※ 表示価格は制作サンプル用の架空の料金です。</p>
       </section>
 
-      <section className="salon-staff" id="staff">
-        <div className="salon-staff-image" />
-        <div className="salon-staff-content">
-          <p className="salon-eyebrow">OUR STAFF</p>
-          <h2>
-            一人ひとりに、
-            <br />
-            丁寧に向き合う。
-          </h2>
+      <section className="staff section">
+        <div className="staff-image" />
+        <div className="staff-content">
+          <p className="eyebrow">STAFF</p>
+          <h2>一人ひとりに、<br />丁寧に向き合う。</h2>
           <p>
-            お客様のお悩みやご希望を丁寧にお聞きし、
-            安心してお過ごしいただける時間を大切にしています。
+            お客様が安心して過ごせるよう、
+            カウンセリングから施術まで丁寧に対応いたします。
             初めての方もお気軽にご相談ください。
           </p>
-          <span className="salon-staff-caption">
-            Lueur Beauty Studio
-          </span>
+          <span className="staff-name">代表・セラピスト　YUKI</span>
         </div>
       </section>
 
-      <section className="salon-access" id="access">
-        <p className="salon-eyebrow">INFORMATION</p>
+      <section className="access section" id="access">
+        <p className="eyebrow">ACCESS</p>
         <h2>店舗情報</h2>
-        <div className="salon-info-table">
-          <div><span>店舗名</span><strong>Lueur Beauty Studio</strong></div>
-          <div><span>所在地</span><strong>北海道札幌市（サンプル）</strong></div>
-          <div><span>営業時間</span><strong>10:00〜19:00（サンプル）</strong></div>
-          <div><span>定休日</span><strong>不定休（サンプル）</strong></div>
+        <div className="access-box">
+          <div className="access-image" />
+          <div className="access-info">
+            <h3>Lueur Beauty Studio</h3>
+            <dl>
+              <div><dt>住所</dt><dd>北海道札幌市中央区（架空の住所）</dd></div>
+              <div><dt>営業時間</dt><dd>10:00〜19:00</dd></div>
+              <div><dt>定休日</dt><dd>毎週水曜日</dd></div>
+              <div><dt>予約方法</dt><dd>お電話・公式LINE</dd></div>
+            </dl>
+          </div>
         </div>
       </section>
 
-      <section className="salon-contact">
-        <p className="salon-eyebrow">CONTACT</p>
-        <h2>
-          あなたらしい美しさを、
-          <br />
-          ここから。
-        </h2>
-        <p>ご予約・ご相談をお待ちしております。</p>
-        <a href="/" className="salon-button salon-button-light">
-          FORM STUDIOに相談する ↗
+      <section className="contact" id="contact">
+        <p className="eyebrow">RESERVATION</p>
+        <h2>自分をいたわる時間を、<br />はじめませんか。</h2>
+        <p>ご予約・お問い合わせはお気軽にご連絡ください。</p>
+        <a href="mailto:info@example.com" className="primary-button">
+          お問い合わせ
         </a>
       </section>
 
-      <footer className="salon-footer">
-        <a href="#top" className="salon-logo">
-          <span>Lueur</span>
-          <small>BEAUTY STUDIO</small>
+      <footer className="footer">
+        <a href="#top" className="logo">
+          Lueur <span>BEAUTY STUDIO</span>
         </a>
-        <p>DESIGN SAMPLE BY FORM STUDIO</p>
-        <a href="/">FORM STUDIO 公式サイト ↗</a>
+        <p>© 2026 Lueur Beauty Studio</p>
+        <p className="sample-label">FORM STUDIO WEBSITE SAMPLE</p>
       </footer>
 
       <style jsx>{`
-        .salon-site {
-          --salon-ink: #39332f;
-          --salon-muted: #766e66;
-          --salon-gold: #a88b69;
-          --salon-paper: #f8f5f0;
-          color: var(--salon-ink);
-          background: #fff;
-          font-family: Arial, "Noto Sans JP", sans-serif;
-          line-height: 1.9;
+        * {
+          box-sizing: border-box;
         }
 
-        .sample-notice {
-          padding: 7px 15px;
-          background: #39332f;
-          color: white;
-          text-align: center;
-          font-size: 10px;
-          letter-spacing: .08em;
+        .salon {
+          color: #403b36;
+          background: #fbf9f5;
+          font-family: "Noto Sans JP", sans-serif;
+          overflow: hidden;
         }
 
-        .salon-header {
-          height: 85px;
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+
+        .header {
+          height: 82px;
           padding: 0 7%;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          background: white;
+          background: #fbf9f5;
         }
 
-        .salon-logo {
-          display: flex;
-          flex-direction: column;
-          color: var(--salon-ink);
-          text-decoration: none;
-          line-height: 1.2;
-        }
-
-        .salon-logo span {
+        .logo {
           font-family: Georgia, serif;
-          font-size: 28px;
-          letter-spacing: .08em;
+          font-size: 27px;
+          letter-spacing: 2px;
         }
 
-        .salon-logo small {
-          font-size: 8px;
-          letter-spacing: .2em;
-          text-align: center;
+        .logo span {
+          display: block;
+          font-family: Arial, sans-serif;
+          font-size: 9px;
+          letter-spacing: 3px;
+          margin-top: 3px;
         }
 
-        .salon-header nav {
-          display: flex;
-          gap: 30px;
-        }
-
-        .salon-header nav a,
-        .salon-header-cta {
-          color: var(--salon-ink);
-          text-decoration: none;
-          font-size: 10px;
-          letter-spacing: .13em;
-        }
-
-        .salon-header-cta {
-          padding: 10px 17px;
-          border: 1px solid #c8b9a7;
-        }
-
-        .salon-hero {
-          min-height: 620px;
-          position: relative;
+        nav {
           display: flex;
           align-items: center;
-          overflow: hidden;
-          background: #e9e0d6;
-        }
-
-        .salon-hero-image {
-          position: absolute;
-          inset: 0;
-          background:
-            linear-gradient(90deg, rgba(248,245,240,.96) 0%, rgba(248,245,240,.83) 42%, rgba(248,245,240,.08) 100%),
-            url("https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1800&q=85") center 45% / cover;
-        }
-
-        .salon-hero-content {
-          position: relative;
-          z-index: 1;
-          padding: 70px 11%;
-        }
-
-        .salon-eyebrow {
-          color: var(--salon-gold);
-          font-size: 10px;
-          letter-spacing: .22em;
-          font-weight: 600;
-        }
-
-        .salon-hero h1 {
-          margin: 25px 0;
-          font-family: Georgia, serif;
-          font-size: clamp(40px, 5vw, 65px);
-          line-height: 1.5;
-          font-weight: 400;
-          letter-spacing: .06em;
-        }
-
-        .salon-hero-content > p:not(.salon-eyebrow) {
-          color: var(--salon-muted);
-          font-size: 13px;
-          line-height: 2.2;
-        }
-
-        .salon-button {
-          display: inline-block;
-          margin-top: 28px;
-          padding: 13px 25px;
-          border: 1px solid var(--salon-ink);
-          color: var(--salon-ink);
-          text-decoration: none;
+          gap: 28px;
           font-size: 11px;
-          letter-spacing: .08em;
-          transition: .25s;
+          letter-spacing: 1px;
         }
 
-        .salon-button:hover {
-          background: var(--salon-ink);
+        .nav-button {
+          border: 1px solid #9b8065;
+          padding: 12px 18px;
+          letter-spacing: 0;
+        }
+
+        .hero {
+          min-height: 620px;
+          display: flex;
+          align-items: center;
+          padding: 80px 10%;
+          background:
+            linear-gradient(90deg, rgba(36, 30, 24, .58), rgba(36, 30, 24, .08)),
+            url("https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=2000&q=85") center/cover;
           color: white;
         }
 
-        .salon-button span {
-          margin-left: 25px;
+        .hero-content {
+          max-width: 620px;
         }
 
-        .salon-hero-number {
-          position: absolute;
-          right: 7%;
-          bottom: 30px;
+        .eyebrow {
           font-size: 10px;
-          letter-spacing: .2em;
+          letter-spacing: 4px;
+          color: #a7896c;
+          margin-bottom: 20px;
         }
 
-        .salon-concept {
-          padding: 115px 20px;
+        .hero .eyebrow {
+          color: #e7d5c1;
+        }
+
+        h1 {
+          font-family: Georgia, "Noto Serif JP", serif;
+          font-size: clamp(34px, 5vw, 58px);
+          line-height: 1.65;
+          font-weight: 400;
+          margin: 0 0 22px;
+        }
+
+        .hero-text {
+          font-size: 14px;
+          line-height: 2.2;
+          margin-bottom: 35px;
+        }
+
+        .primary-button {
+          display: inline-block;
+          background: #92765b;
+          color: white;
+          padding: 16px 35px;
+          font-size: 12px;
+          letter-spacing: 1px;
+          transition: .3s;
+        }
+
+        .primary-button:hover {
+          background: #6f5944;
+          transform: translateY(-2px);
+        }
+
+        .section {
+          padding: 110px 10%;
           text-align: center;
-          background: white;
         }
 
-        .salon-concept h2,
-        .salon-staff h2,
-        .salon-access h2,
-        .salon-contact h2 {
-          margin: 22px 0;
-          font-family: Georgia, serif;
-          font-size: clamp(27px, 3vw, 39px);
-          line-height: 1.8;
+        h2 {
+          font-family: Georgia, "Noto Serif JP", serif;
+          font-size: clamp(27px, 3.5vw, 38px);
           font-weight: 400;
-          letter-spacing: .05em;
+          margin: 0 0 25px;
+          line-height: 1.6;
         }
 
-        .salon-concept > p:last-child {
-          max-width: 570px;
-          margin: 25px auto 0;
-          color: var(--salon-muted);
+        .section-text {
           font-size: 13px;
-          line-height: 2.3;
+          line-height: 2.4;
+          color: #777067;
         }
 
-        .salon-menu {
-          padding: 100px 10%;
-          background: var(--salon-paper);
+        .concept-image {
+          height: 350px;
+          max-width: 850px;
+          margin: 55px auto 0;
+          background: url("https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=85") center/cover;
         }
 
-        .salon-section-heading {
-          display: flex;
-          align-items: end;
-          justify-content: space-between;
-          margin-bottom: 45px;
+        .menu-section {
+          background: #f2eee8;
         }
 
-        .salon-section-heading h2,
-        .salon-access h2 {
-          margin: 10px 0;
-          font-family: Georgia, serif;
-          font-size: 35px;
-          font-weight: 400;
-        }
-
-        .salon-section-heading > span {
-          color: var(--salon-muted);
-          font-size: 11px;
-        }
-
-        .salon-menu-grid {
+        .menu-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
-          gap: 20px;
-        }
-
-        .salon-menu-card {
-          padding: 32px 27px;
-          background: white;
-          border: 1px solid #e9e1d8;
-        }
-
-        .salon-menu-number {
-          color: var(--salon-gold);
-          font-family: Georgia, serif;
-          font-size: 28px;
-        }
-
-        .salon-menu-card > p:first-of-type {
-          margin-top: 20px;
-          color: var(--salon-gold);
-          font-size: 9px;
-          letter-spacing: .16em;
-        }
-
-        .salon-menu-card h3 {
-          margin: 8px 0;
-          font-size: 18px;
-          font-weight: 500;
-        }
-
-        .salon-menu-price {
-          font-family: Georgia, serif;
-          font-size: 22px;
-        }
-
-        .salon-menu-line {
-          height: 1px;
-          margin: 23px 0;
-          background: #e7dfd6;
-        }
-
-        .salon-menu-description,
-        .salon-small-note {
-          color: var(--salon-muted);
-          font-size: 11px;
-        }
-
-        .salon-small-note {
-          margin-top: 22px;
-        }
-
-        .salon-staff {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          align-items: center;
-          gap: 9%;
-          padding: 100px 12%;
-        }
-
-        .salon-staff-image {
-          min-height: 430px;
-          background: url("https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1000&q=85") center / cover;
-        }
-
-        .salon-staff-content > p:not(.salon-eyebrow) {
-          color: var(--salon-muted);
-          font-size: 13px;
-          line-height: 2.3;
-        }
-
-        .salon-staff-caption {
-          display: inline-block;
-          margin-top: 28px;
-          color: var(--salon-gold);
-          font-family: Georgia, serif;
-          font-size: 14px;
-        }
-
-        .salon-access {
-          padding: 90px 12%;
-          background: var(--salon-paper);
-          text-align: center;
-        }
-
-        .salon-info-table {
-          max-width: 700px;
-          margin: 35px auto 0;
-          border-top: 1px solid #ded5ca;
+          gap: 22px;
+          max-width: 1000px;
+          margin: 55px auto 0;
           text-align: left;
         }
 
-        .salon-info-table div {
-          display: grid;
-          grid-template-columns: 150px 1fr;
-          padding: 17px 12px;
-          border-bottom: 1px solid #ded5ca;
+        .menu-card {
+          background: #fbf9f5;
+          padding: 35px 27px;
+        }
+
+        .menu-line {
+          width: 35px;
+          height: 2px;
+          background: #aa8b6b;
+          margin-bottom: 25px;
+        }
+
+        .menu-card h3 {
+          font-family: Georgia, "Noto Serif JP", serif;
+          font-size: 19px;
+          font-weight: 400;
+        }
+
+        .menu-card p {
+          min-height: 60px;
+          color: #777067;
+          font-size: 12px;
+          line-height: 2;
+        }
+
+        .menu-bottom {
+          border-top: 1px solid #e5dfd7;
+          padding-top: 18px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
           font-size: 12px;
         }
 
-        .salon-info-table span {
-          color: var(--salon-muted);
+        .menu-bottom strong {
+          font-family: Georgia, serif;
+          font-size: 19px;
+          font-weight: 400;
         }
 
-        .salon-info-table strong {
-          font-weight: 500;
+        .note {
+          color: #8b8379;
+          font-size: 10px;
+          margin-top: 20px;
         }
 
-        .salon-contact {
-          padding: 95px 20px;
-          background: #75675b;
-          color: white;
+        .staff {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 70px;
+          align-items: center;
+          text-align: left;
+        }
+
+        .staff-image {
+          min-height: 430px;
+          background: url("https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=85") center/cover;
+        }
+
+        .staff-content p:not(.eyebrow) {
+          color: #777067;
+          font-size: 13px;
+          line-height: 2.4;
+        }
+
+        .staff-name {
+          display: block;
+          margin-top: 28px;
+          font-size: 12px;
+        }
+
+        .access {
+          background: #f2eee8;
+        }
+
+        .access-box {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          max-width: 950px;
+          margin: 45px auto 0;
+          background: #fbf9f5;
+          text-align: left;
+        }
+
+        .access-image {
+          min-height: 320px;
+          background: url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85") center/cover;
+        }
+
+        .access-info {
+          padding: 35px;
+        }
+
+        .access-info h3 {
+          font-family: Georgia, serif;
+          font-size: 23px;
+          font-weight: 400;
+          margin-bottom: 30px;
+        }
+
+        dl {
+          margin: 0;
+        }
+
+        dl div {
+          display: grid;
+          grid-template-columns: 90px 1fr;
+          border-bottom: 1px solid #e8e1d8;
+          padding: 13px 0;
+          font-size: 12px;
+        }
+
+        dt {
+          color: #94785c;
+        }
+
+        dd {
+          margin: 0;
+          line-height: 1.8;
+        }
+
+        .contact {
+          padding: 100px 20px;
           text-align: center;
         }
 
-        .salon-contact .salon-eyebrow {
-          color: #e5d1b9;
+        .contact h2 {
+          margin-bottom: 20px;
         }
 
-        .salon-contact h2 {
-          font-size: clamp(27px, 3vw, 39px);
-        }
-
-        .salon-contact > p:not(.salon-eyebrow) {
-          color: #f1eae3;
+        .contact p:not(.eyebrow) {
+          color: #777067;
           font-size: 12px;
+          margin-bottom: 30px;
         }
 
-        .salon-button-light {
-          border-color: white;
-          color: white;
+        .footer {
+          padding: 45px 20px;
+          text-align: center;
+          background: #eae4dc;
         }
 
-        .salon-button-light:hover {
-          background: white;
-          color: #75675b;
+        .footer p {
+          font-size: 10px;
+          color: #81796f;
+          margin-top: 20px;
         }
 
-        .salon-footer {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 20px;
-          padding: 35px 8%;
-          background: white;
-        }
-
-        .salon-footer > p,
-        .salon-footer > a:last-child {
-          color: var(--salon-muted);
+        .footer .sample-label {
+          letter-spacing: 3px;
           font-size: 9px;
-          letter-spacing: .08em;
-          text-decoration: none;
         }
 
         @media (max-width: 700px) {
-          .salon-header {
+          .header {
             height: auto;
             min-height: 75px;
-            padding: 15px 5%;
-            flex-wrap: wrap;
-            gap: 15px;
+            padding: 18px 6%;
           }
 
-          .salon-logo span {
-            font-size: 24px;
+          .logo {
+            font-size: 23px;
           }
 
-          .salon-header nav {
-            order: 3;
-            width: 100%;
-            justify-content: space-between;
-            gap: 8px;
+          nav {
+            gap: 12px;
           }
 
-          .salon-header nav a {
-            font-size: 9px;
+          nav a:not(.nav-button) {
+            display: none;
           }
 
-          .salon-header-cta {
-            font-size: 9px;
+          .nav-button {
+            padding: 10px 12px;
+            font-size: 10px;
           }
 
-          .salon-hero {
-            min-height: 570px;
+          .hero {
+            min-height: 560px;
+            padding: 70px 7%;
+            background-position: 60% center;
           }
 
-          .salon-hero-image {
-            background:
-              linear-gradient(90deg, rgba(248,245,240,.9), rgba(248,245,240,.35)),
-              url("https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1000&q=80") center / cover;
+          .hero-text {
+            font-size: 12px;
           }
 
-          .salon-hero-content {
-            padding: 65px 8%;
-          }
-
-          .salon-hero h1 {
-            font-size: 43px;
-          }
-
-          .salon-concept {
-            padding: 80px 8%;
-          }
-
-          .salon-menu {
+          .section {
             padding: 75px 7%;
           }
 
-          .salon-section-heading {
-            display: block;
+          .concept-image {
+            height: 240px;
+            margin-top: 35px;
           }
 
-          .salon-section-heading > span {
-            display: block;
-            margin-top: 12px;
-          }
-
-          .salon-menu-grid {
+          .menu-grid {
             grid-template-columns: 1fr;
+            gap: 14px;
+            margin-top: 35px;
           }
 
-          .salon-staff {
+          .menu-card {
+            padding: 28px 24px;
+          }
+
+          .menu-card p {
+            min-height: 0;
+          }
+
+          .staff {
             grid-template-columns: 1fr;
             gap: 35px;
-            padding: 75px 8%;
           }
 
-          .salon-staff-image {
-            min-height: 330px;
+          .staff-image {
+            min-height: 300px;
           }
 
-          .salon-access {
+          .access-box {
+            grid-template-columns: 1fr;
+          }
+
+          .access-image {
+            min-height: 220px;
+          }
+
+          .access-info {
+            padding: 25px 20px;
+          }
+
+          dl div {
+            grid-template-columns: 75px 1fr;
+            font-size: 11px;
+          }
+
+          .contact {
             padding: 75px 7%;
-          }
-
-          .salon-info-table div {
-            grid-template-columns: 95px 1fr;
-            gap: 10px;
-          }
-
-          .salon-footer {
-            flex-direction: column;
-            text-align: center;
           }
         }
       `}</style>
