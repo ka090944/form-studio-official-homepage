@@ -64,6 +64,44 @@ const steps = [
   ["05", "公開・納品", "最終確認後、ホームページを公開します。"],
 ];
 
+const worksSamples = [
+  {
+    number: "01",
+    category: "BEAUTY SALON",
+    title: "美容サロン",
+    description: "落ち着いた雰囲気と上質さを表現した、美容サロン向けのホームページ。",
+    href: "/works/salon",
+  },
+  {
+    number: "02",
+    category: "CAFE & RESTAURANT",
+    title: "カフェ・飲食店",
+    description: "店舗の世界観やメニュー、空間の魅力を伝えるカフェ向けのホームページ。",
+    href: "/works/cafe",
+  },
+  {
+    number: "03",
+    category: "PERSONAL GYM",
+    title: "パーソナルジム",
+    description: "サービスの特徴やトレーニング内容を伝える、洗練されたジム向けのホームページ。",
+    href: "/works/fitness",
+  },
+  {
+    number: "04",
+    category: "CONSTRUCTION",
+    title: "建設・リフォーム",
+    description: "施工技術や会社の信頼感を表現する、建設会社向けのホームページ。",
+    href: "/works/construction",
+  },
+  {
+    number: "05",
+    category: "CONSULTING",
+    title: "コンサル・個人事業",
+    description: "専門性や事業の強みを分かりやすく伝える、個人事業者向けのホームページ。",
+    href: "/works/consulting",
+  },
+];
+
 export default function Home() {
   const [currentPage, setCurrentPage] = useState<Page>("home");
 
@@ -180,12 +218,11 @@ export default function Home() {
               </div>
             </section>
 
-            {/* 制作サンプル：トップページに表示 */}
             <section className="works-preview section-pad">
               <div className="section-heading">
                 <div>
                   <div className="section-label">03 / 制作サンプル</div>
-                  <h2>制作サンプル</h2>
+                  <h2>業種に合わせた制作サンプル</h2>
                 </div>
                 <button className="button-text" onClick={() => navigate("works")}>
                   すべてのサンプルを見る <span>→</span>
@@ -193,18 +230,18 @@ export default function Home() {
               </div>
 
               <div className="service-grid">
-                <a className="service-card" href="/works/salon">
-                  <span>DEMO 01</span>
-                  <h3>美容サロン</h3>
-                  <p>
-                    落ち着いた雰囲気と上質さを表現した、美容サロン向けホームページの制作サンプルです。
-                  </p>
-                  <span className="card-arrow">↗</span>
-                </a>
+                {worksSamples.map((work) => (
+                  <a className="service-card" href={work.href} key={work.number}>
+                    <span>DEMO {work.number}</span>
+                    <h3>{work.title}</h3>
+                    <p>{work.description}</p>
+                    <span className="card-arrow">↗</span>
+                  </a>
+                ))}
               </div>
 
               <p className="price-note">
-                ※掲載内容・店舗情報は架空の制作サンプルです。実在する店舗・制作実績ではありません。
+                ※掲載内容・店舗情報は架空の制作サンプルです。実在する店舗・顧客案件ではありません。
               </p>
             </section>
 
@@ -281,28 +318,31 @@ export default function Home() {
 
         {currentPage === "works" && (
           <>
-            <PageHero number="02" title="制作実績" subtitle="OUR WORKS">
-              <p>業種や目的に合わせたホームページの制作サンプルをご紹介します。</p>
+            <PageHero number="02" title="制作サンプル" subtitle="OUR WORKS">
+              <p>業種や目的に合わせたホームページのデザイン例をご紹介します。</p>
             </PageHero>
 
             <section className="section-pad works-empty-page">
-              <div className="section-label">制作サンプル</div>
-              <h2>業種に合わせたデザイン例</h2>
+              <div className="section-label">制作サンプル一覧</div>
+              <h2>さまざまな業種に対応</h2>
               <p>
                 以下はFORM STUDIOが対応できるホームページのイメージを紹介する架空の制作サンプルです。
+                それぞれのサンプルをクリックすると、専用のデモページをご覧いただけます。
               </p>
 
               <div className="service-grid">
-                <a className="service-card" href="/works/salon">
-                  <span>DEMO 01</span>
-                  <h3>美容サロン</h3>
-                  <p>落ち着いた色合いと余白を活かした、美容サロン向けのデザイン例。</p>
-                  <span className="card-arrow">↗</span>
-                </a>
+                {worksSamples.map((work) => (
+                  <a className="service-card" href={work.href} key={work.number}>
+                    <span>DEMO {work.number} / {work.category}</span>
+                    <h3>{work.title}</h3>
+                    <p>{work.description}</p>
+                    <span className="card-arrow">↗</span>
+                  </a>
+                ))}
               </div>
 
               <p className="price-note">
-                ※架空の店舗・内容を使用しています。実際の顧客案件ではありません。
+                ※すべて架空の店舗・事業者を題材にした制作サンプルです。実際の顧客案件ではありません。
               </p>
             </section>
             <ContactBanner onClick={() => navigate("contact")} />
