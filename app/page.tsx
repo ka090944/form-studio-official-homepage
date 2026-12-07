@@ -180,16 +180,32 @@ export default function Home() {
               </div>
             </section>
 
+            {/* 制作サンプル：トップページに表示 */}
             <section className="works-preview section-pad">
-              <div className="section-label">03 / 制作実績</div>
-              <div className="works-empty">
-                <span className="empty-mark">FS</span>
-                <h2>制作実績</h2>
-                <p>公開可能な制作実績を、順次掲載していきます。</p>
+              <div className="section-heading">
+                <div>
+                  <div className="section-label">03 / 制作サンプル</div>
+                  <h2>制作サンプル</h2>
+                </div>
                 <button className="button-text" onClick={() => navigate("works")}>
-                  制作実績を見る <span>→</span>
+                  すべてのサンプルを見る <span>→</span>
                 </button>
               </div>
+
+              <div className="service-grid">
+                <a className="service-card" href="/works/salon">
+                  <span>DEMO 01</span>
+                  <h3>美容サロン</h3>
+                  <p>
+                    落ち着いた雰囲気と上質さを表現した、美容サロン向けホームページの制作サンプルです。
+                  </p>
+                  <span className="card-arrow">↗</span>
+                </a>
+              </div>
+
+              <p className="price-note">
+                ※掲載内容・店舗情報は架空の制作サンプルです。実在する店舗・制作実績ではありません。
+              </p>
             </section>
 
             <ContactBanner onClick={() => navigate("contact")} />
@@ -241,7 +257,9 @@ export default function Home() {
                   </article>
                 ))}
               </div>
-              <p className="price-note">※内容やページ数によって料金が変動する場合があります。正式なお見積もりをご案内します。</p>
+              <p className="price-note">
+                ※内容やページ数によって料金が変動する場合があります。正式なお見積もりをご案内します。
+              </p>
             </section>
 
             <section className="section-pad">
@@ -264,12 +282,28 @@ export default function Home() {
         {currentPage === "works" && (
           <>
             <PageHero number="02" title="制作実績" subtitle="OUR WORKS">
-              <p>実際に制作したホームページをご紹介します。</p>
+              <p>業種や目的に合わせたホームページの制作サンプルをご紹介します。</p>
             </PageHero>
+
             <section className="section-pad works-empty-page">
-              <div className="empty-mark">FS</div>
-              <h2>現在、掲載準備中です。</h2>
-              <p>公開可能な制作実績が整い次第、こちらに掲載します。</p>
+              <div className="section-label">制作サンプル</div>
+              <h2>業種に合わせたデザイン例</h2>
+              <p>
+                以下はFORM STUDIOが対応できるホームページのイメージを紹介する架空の制作サンプルです。
+              </p>
+
+              <div className="service-grid">
+                <a className="service-card" href="/works/salon">
+                  <span>DEMO 01</span>
+                  <h3>美容サロン</h3>
+                  <p>落ち着いた色合いと余白を活かした、美容サロン向けのデザイン例。</p>
+                  <span className="card-arrow">↗</span>
+                </a>
+              </div>
+
+              <p className="price-note">
+                ※架空の店舗・内容を使用しています。実際の顧客案件ではありません。
+              </p>
             </section>
             <ContactBanner onClick={() => navigate("contact")} />
           </>
