@@ -3,226 +3,245 @@
 
 import { useState } from "react";
 
-const services = [
-  { no: "01", title: "NEW CONSTRUCTION", jp: "新築工事", desc: "土地の特性やご家族の暮らし方に合わせた、長く愛される住まいをご提案します。" },
-  { no: "02", title: "RENOVATION", jp: "リフォーム・改修", desc: "今ある住まいの魅力を活かし、機能性とデザイン性を高める改修を行います。" },
-  { no: "03", title: "COMMERCIAL SPACE", jp: "店舗・施設施工", desc: "使いやすさと空間の印象を大切に、店舗や事業空間の施工を手がけます。" },
-];
+const photos = {
+  hero: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85",
+  building: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=85",
+  site: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85",
+  interior: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+  architecture: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=85",
+};
 
 const projects = [
-  { no: "01", name: "MODERN RESIDENCE", type: "新築住宅 / 札幌市", detail: "素材の質感を活かした、開放感のある住まい。" },
-  { no: "02", name: "LIVING RENEWAL", type: "住宅リフォーム / 小樽市", detail: "既存の空間を活かした、明るく快適なリビング。" },
-  { no: "03", name: "URBAN SHOP", type: "店舗内装 / 江別市", detail: "機能性とデザインを両立した店舗空間。" },
+  { no: "01", name: "MODERN OFFICE", type: "オフィス新築工事", year: "2025", image: photos.building },
+  { no: "02", name: "RESIDENCE DESIGN", type: "住宅リノベーション", year: "2025", image: photos.interior },
+  { no: "03", name: "URBAN DEVELOPMENT", type: "商業施設改修工事", year: "2024", image: photos.architecture },
+];
+
+const services = [
+  ["01", "建築工事", "住宅・店舗・オフィスなど、用途や環境に合わせた建築工事を行います。"],
+  ["02", "リフォーム・改修", "既存の建物の価値を活かし、快適で機能的な空間へと生まれ変わらせます。"],
+  ["03", "施工管理", "工程・品質・安全を大切にし、計画から完成まで責任を持って管理します。"],
 ];
 
 export default function ConstructionPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
-    <main className="bg-[#f1f0ec] text-[#202321]">
+    <main className="nexus">
       <style jsx global>{`
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body { margin: 0; }
-        .nexus-serif { font-family: Georgia, 'Times New Roman', serif; }
-        .nexus-label { font-size: 9px; letter-spacing: .24em; }
-        .nexus-section { padding: 110px 8%; }
-        .nexus-inner { max-width: 1140px; margin: 0 auto; }
-        .nexus-accent { color: #987c54; }
-        .nexus-dark { background: #202321; color: #f1f0ec; }
-        .nexus-photo {
-          position: relative; overflow: hidden;
-          background: linear-gradient(135deg,#b8b6ad,#77766f 55%,#3b3d39);
-        }
-        .nexus-photo:after {
-          content: ""; position: absolute; inset: 0;
-          background: linear-gradient(145deg,transparent 45%,rgba(0,0,0,.32));
-        }
-        .nexus-photo span {
-          position: absolute; z-index: 1; bottom: 18px; left: 20px;
-          color: white; font-size: 9px; letter-spacing: .2em;
-        }
-        .nexus-link {
-          display: inline-block; border: 1px solid #987c54;
-          padding: 16px 28px; font-size: 9px; letter-spacing: .2em;
-          transition: .25s;
-        }
-        .nexus-link:hover { background: #987c54; color: white; }
-        .nexus-project { border-top: 1px solid #cbc9c1; padding-top: 18px; }
+        .nexus { background:#f5f6f7; color:#172b40; font-family:Arial,"Noto Sans JP",sans-serif; }
+        .nexus a { color:inherit; text-decoration:none; }
+        .nexus-wrap { max-width:1200px; margin:auto; }
+        .nexus-label { font-size:10px; letter-spacing:.2em; }
+        .nexus-orange { color:#ef792e; }
+        .nexus-header { height:84px; padding:0 7%; display:flex; align-items:center; justify-content:space-between; background:#fff; position:sticky; top:0; z-index:50; border-bottom:1px solid #e4e8ec; }
+        .nexus-logo { font-size:24px; font-weight:900; letter-spacing:.06em; }
+        .nexus-logo span { color:#ef792e; }
+        .nexus-nav { display:flex; align-items:center; gap:30px; font-size:10px; letter-spacing:.12em; }
+        .nexus-nav .nexus-contact { background:#ef792e; color:#fff; padding:15px 22px; }
+        .nexus-hero { min-height:690px; display:flex; align-items:center; padding:80px 9%; color:white; background:linear-gradient(90deg,rgba(9,27,46,.92),rgba(9,27,46,.58),rgba(9,27,46,.12)),url("${photos.hero}") center/cover; }
+        .nexus-hero-inner { max-width:760px; }
+        .nexus-hero h1 { font-size:clamp(45px,7vw,86px); line-height:1.15; letter-spacing:.02em; margin:28px 0; font-weight:800; }
+        .nexus-hero p { font-size:13px; line-height:2.3; color:#e1e7ec; }
+        .nexus-hero-line { width:55px; height:4px; background:#ef792e; margin-top:35px; }
+        .nexus-button { display:inline-block; background:#ef792e; color:white!important; padding:17px 30px; margin-top:30px; font-size:10px; letter-spacing:.15em; }
+        .nexus-section { padding:105px 8%; }
+        .nexus-heading { font-size:clamp(34px,4.5vw,54px); line-height:1.2; margin:15px 0 25px; font-weight:800; }
+        .nexus-copy { font-size:13px; line-height:2.5; color:#657383; }
+        .nexus-intro { display:grid; grid-template-columns:1fr 1.15fr; gap:75px; align-items:center; }
+        .nexus-intro img { width:100%; height:450px; object-fit:cover; }
+        .nexus-stats { display:grid; grid-template-columns:repeat(3,1fr); background:#142b43; color:#fff; padding:42px 8%; }
+        .nexus-stat { text-align:center; border-right:1px solid #43576b; }
+        .nexus-stat:last-child { border:0; }
+        .nexus-stat strong { display:block; font-size:35px; letter-spacing:.03em; }
+        .nexus-stat span { display:block; font-size:10px; color:#c0ccd6; margin-top:10px; letter-spacing:.12em; }
+        .nexus-dark { background:#142b43; color:white; }
+        .nexus-dark .nexus-copy { color:#c2cbd4; }
+        .nexus-services { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:50px; }
+        .nexus-service { background:#203b55; padding:35px 28px; border-top:3px solid #ef792e; }
+        .nexus-service h3 { font-size:17px; margin:25px 0 15px; }
+        .nexus-service p { font-size:12px; line-height:2.2; color:#c4ced8; }
+        .nexus-projects { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:45px; }
+        .nexus-project img { width:100%; height:250px; object-fit:cover; display:block; }
+        .nexus-project-info { padding:20px 0; border-bottom:1px solid #d5dce2; }
+        .nexus-project-info span { font-size:10px; color:#ef792e; letter-spacing:.15em; }
+        .nexus-project-info h3 { font-size:16px; margin:12px 0 8px; }
+        .nexus-project-info p { font-size:11px; color:#73808d; }
+        .nexus-flow { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; margin-top:45px; }
+        .nexus-flow-item { background:#fff; padding:27px 20px; border-bottom:3px solid #ef792e; }
+        .nexus-flow-item strong { font-size:25px; color:#ef792e; }
+        .nexus-flow-item h3 { font-size:14px; margin:18px 0 10px; }
+        .nexus-flow-item p { font-size:11px; line-height:2; color:#718090; }
+        .nexus-message { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+        .nexus-message img { width:100%; height:380px; object-fit:cover; }
+        .nexus-cta { background:#ef792e; color:white; padding:80px 8%; text-align:center; }
+        .nexus-cta h2 { font-size:clamp(32px,5vw,55px); margin:20px 0; }
+        .nexus-cta a { display:inline-block; background:#142b43; padding:17px 30px; margin-top:20px; font-size:11px; letter-spacing:.12em; }
+        .nexus-footer { background:#0d1d2d; color:white; padding:45px 7%; }
+        .nexus-footer-inner { max-width:1200px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:25px; }
+        .nexus-footer small { color:#aebbc8; font-size:10px; line-height:2; }
         @media(max-width:700px) {
-          .nexus-section { padding: 75px 7%; }
-          .nexus-nav { display: none; }
-          .nexus-hero { min-height: 680px !important; }
-          .nexus-title { font-size: clamp(48px,12vw,78px) !important; }
-          .nexus-two { grid-template-columns: 1fr !important; }
-          .nexus-image-large { height: 330px !important; }
-          .nexus-projects { grid-template-columns: 1fr !important; }
-          .nexus-project-image { height: 240px !important; }
+          .nexus-header { height:70px; padding:0 6%; }
+          .nexus-logo { font-size:21px; }
+          .nexus-nav { display:none; }
+          .nexus-menu { display:block!important; border:0; background:none; color:#172b40; font-size:11px; letter-spacing:.1em; }
+          .nexus-mobile { display:flex; flex-direction:column; gap:20px; padding:25px 7%; background:#fff; }
+          .nexus-section { padding:75px 7%; }
+          .nexus-hero { min-height:620px; padding:65px 7%; background-position:60% center; }
+          .nexus-hero h1 { font-size:clamp(43px,11vw,65px); }
+          .nexus-intro,.nexus-message { grid-template-columns:1fr; gap:30px; }
+          .nexus-intro img,.nexus-message img { height:290px; }
+          .nexus-stats { padding:30px 5%; }
+          .nexus-stat strong { font-size:23px; }
+          .nexus-stat span { font-size:8px; }
+          .nexus-services,.nexus-projects { grid-template-columns:1fr; }
+          .nexus-project img { height:240px; }
+          .nexus-flow { grid-template-columns:1fr 1fr; }
+          .nexus-footer-inner { flex-direction:column; align-items:flex-start; }
         }
       `}</style>
 
-      <header className="sticky top-0 z-50 border-b border-[#d7d5cd] bg-[#f1f0ec]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[1300px] items-center justify-between px-[7%] py-5">
-          <a href="#top" className="nexus-serif text-xl font-semibold tracking-[.16em]">NEXUS<span className="nexus-accent">.</span></a>
-          <nav className="nexus-nav flex gap-8">
-            <a href="#about" className="nexus-label">ABOUT</a>
-            <a href="#business" className="nexus-label">BUSINESS</a>
-            <a href="#works" className="nexus-label">PROJECTS</a>
-            <a href="#flow" className="nexus-label">FLOW</a>
-            <a href="#company" className="nexus-label">COMPANY</a>
-          </nav>
-          <button onClick={() => setMenuOpen(!menuOpen)} className="text-[10px] tracking-widest md:hidden">
-            {menuOpen ? "CLOSE" : "MENU"}
-          </button>
-        </div>
-        {menuOpen && (
-          <nav className="flex flex-col gap-5 border-t border-[#d7d5cd] px-[7%] py-6 md:hidden">
-            {["about","business","works","flow","company"].map((id) => (
-              <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)} className="nexus-label">{id.toUpperCase()}</a>
-            ))}
-          </nav>
-        )}
+      <header className="nexus-header">
+        <a href="#top" className="nexus-logo">NEXUS<span>.</span></a>
+        <nav className="nexus-nav">
+          <a href="#about">私たちについて</a>
+          <a href="#service">事業内容</a>
+          <a href="#works">施工実績</a>
+          <a href="#flow">施工の流れ</a>
+          <a href="#contact" className="nexus-contact">お問い合わせ</a>
+        </nav>
+        <button className="nexus-menu" style={{display:"none"}} onClick={() => setOpen(!open)}>
+          {open ? "CLOSE" : "MENU"}
+        </button>
       </header>
 
-      <section id="top" className="nexus-hero relative flex min-h-[780px] items-center overflow-hidden bg-[#343733] text-white">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#171a18]/90 via-[#202421]/55 to-transparent" />
-        <div className="relative z-10 mx-auto w-full max-w-[1140px] px-[8%] py-24">
-          <p className="nexus-label mb-9 text-[#c2a77d]">BUILDING THE FUTURE, WITH INTEGRITY.</p>
-          <h1 className="nexus-serif nexus-title text-[94px] leading-[1.02] tracking-tight">
-            Crafting<br/>spaces.<br/><i>Creating</i><br/>future.
-          </h1>
-          <p className="mt-9 text-sm leading-8 tracking-wider text-white/75">
-            確かな技術と誠実な仕事で、暮らしの未来をつくる。<br/>
-            建築からリフォームまで、理想の空間づくりを支えます。
-          </p>
-          <a href="#about" className="nexus-link mt-10 border-[#c2a77d] text-white">DISCOVER NEXUS</a>
+      {open && <nav className="nexus-mobile">
+        {[
+          ["about","私たちについて"],["service","事業内容"],["works","施工実績"],["flow","施工の流れ"],["contact","お問い合わせ"]
+        ].map(([id,label])=><a key={id} href={`#${id}`} onClick={()=>setOpen(false)}>{label}</a>)}
+      </nav>}
+
+      <section className="nexus-hero" id="top">
+        <div className="nexus-hero-inner">
+          <p className="nexus-label nexus-orange">BUILDING THE FUTURE TOGETHER.</p>
+          <h1>街の未来を、<br/>確かな技術で<br/>つくり続ける。</h1>
+          <p>建築から改修、施工管理まで。<br/>一つひとつの仕事に誠実に向き合い、<br/>長く愛される建物と街づくりを目指します。</p>
+          <div className="nexus-hero-line"/>
+          <a href="#works" className="nexus-button">施工実績を見る →</a>
         </div>
-        <div className="absolute bottom-8 right-[8%] nexus-label text-white/50">ARCHITECTURE / CONSTRUCTION / DESIGN</div>
       </section>
 
-      <section id="about" className="nexus-section">
-        <div className="nexus-inner nexus-two grid grid-cols-2 items-center gap-20">
+      <div className="nexus-stats">
+        <div className="nexus-stat"><strong>QUALITY</strong><span>品質へのこだわり</span></div>
+        <div className="nexus-stat"><strong>SAFETY</strong><span>安全第一の施工</span></div>
+        <div className="nexus-stat"><strong>TRUST</strong><span>信頼を積み重ねる</span></div>
+      </div>
+
+      <section className="nexus-section" id="about">
+        <div className="nexus-wrap nexus-intro">
           <div>
-            <p className="nexus-label nexus-accent mb-6">01 / WHO WE ARE</p>
-            <h2 className="nexus-serif text-5xl leading-tight">Built on trust.<br/><i>Made to last.</i></h2>
-            <div className="my-8 h-px w-14 bg-[#987c54]" />
-            <p className="text-sm leading-9 text-[#656760]">
-              建物をつくることは、その先にある暮らしや時間をつくること。
-              NEXUS CONSTRUCTIONは、お客様との対話を大切にし、
-              一つひとつの工程に誠実に向き合う建設会社です。
-              見た目の美しさだけでなく、使いやすさや将来の安心まで考えた
-              空間づくりを目指しています。
+            <p className="nexus-label nexus-orange">01 / ABOUT US</p>
+            <h2 className="nexus-heading">確かな仕事が、<br/>街の明日をつくる。</h2>
+            <p className="nexus-copy">
+              建物は、完成した瞬間がゴールではありません。
+              その先に続く暮らしや仕事、地域の未来を支える存在です。
+              NEXUS CONSTRUCTIONは、確かな技術と丁寧な施工を通じて、
+              お客様の想いをかたちにします。
             </p>
           </div>
-          <div className="nexus-photo nexus-image-large h-[500px]">
-            <span>DETAILS MAKE THE DIFFERENCE</span>
+          <img src={photos.building} alt="建築物の外観"/>
+        </div>
+      </section>
+
+      <section className="nexus-section nexus-dark" id="service">
+        <div className="nexus-wrap">
+          <p className="nexus-label nexus-orange">02 / OUR BUSINESS</p>
+          <h2 className="nexus-heading">事業内容</h2>
+          <p className="nexus-copy">幅広い建築ニーズに、柔軟かつ丁寧に対応します。</p>
+          <div className="nexus-services">
+            {services.map(s=><article className="nexus-service" key={s[0]}>
+              <span className="nexus-label nexus-orange">SERVICE {s[0]}</span>
+              <h3>{s[1]}</h3>
+              <p>{s[2]}</p>
+            </article>)}
           </div>
         </div>
       </section>
 
-      <section id="business" className="nexus-section nexus-dark">
-        <div className="nexus-inner">
-          <p className="nexus-label nexus-accent mb-6">02 / OUR BUSINESS</p>
-          <h2 className="nexus-serif text-5xl">What we build.</h2>
-          <p className="mt-5 text-sm text-white/60">幅広い施工ニーズに、柔軟な対応力でお応えします。</p>
-          <div className="mt-14 grid gap-10 md:grid-cols-3">
-            {services.map((s) => (
-              <article key={s.no} className="border-t border-white/20 pt-7">
-                <p className="nexus-serif nexus-accent text-3xl">{s.no}</p>
-                <h3 className="mt-8 text-xs tracking-[.16em]">{s.title}</h3>
-                <p className="mt-3 text-sm">{s.jp}</p>
-                <p className="mt-6 text-xs leading-7 text-white/55">{s.desc}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="works" className="nexus-section">
-        <div className="nexus-inner">
-          <p className="nexus-label nexus-accent mb-6">03 / SELECTED PROJECTS</p>
-          <h2 className="nexus-serif text-5xl">Our projects.</h2>
-          <p className="mt-5 text-sm text-[#656760]">細部までこだわった、空間づくりの一例。</p>
-          <div className="nexus-projects mt-14 grid grid-cols-3 gap-7">
-            {projects.map((p, i) => (
-              <article key={p.no} className="nexus-project">
-                <div className={`nexus-photo nexus-project-image h-[280px] ${i === 1 ? "bg-[#aaa69b]" : i === 2 ? "bg-[#777b73]" : ""}`}>
-                  <span>PROJECT / {p.no}</span>
-                </div>
-                <p className="nexus-label nexus-accent mt-7">{p.type}</p>
-                <h3 className="nexus-serif mt-3 text-xl">{p.name}</h3>
-                <p className="mt-4 text-xs leading-7 text-[#77786f]">{p.detail}</p>
-              </article>
-            ))}
-          </div>
-          <p className="mt-10 text-center text-[10px] text-[#88877f]">※ 施工事例は制作サンプル用の架空の設定です。</p>
-        </div>
-      </section>
-
-      <section id="flow" className="nexus-section bg-[#e5e3dc]">
-        <div className="nexus-inner">
-          <p className="nexus-label nexus-accent mb-6">04 / WORK FLOW</p>
-          <h2 className="nexus-serif text-5xl">From idea to reality.</h2>
-          <div className="mt-14 grid gap-0 md:grid-cols-4">
-            {[
-              ["01","CONSULTATION","ご相談・ヒアリング"],
-              ["02","PLANNING","プラン・お見積もり"],
-              ["03","CONSTRUCTION","施工・進捗確認"],
-              ["04","COMPLETION","完成・お引き渡し"],
-            ].map((step) => (
-              <div key={step[0]} className="border-t border-[#bdbbb2] py-7 md:mr-5">
-                <p className="nexus-serif nexus-accent text-3xl">{step[0]}</p>
-                <h3 className="mt-7 text-[10px] tracking-[.15em]">{step[1]}</h3>
-                <p className="mt-3 text-xs text-[#656760]">{step[2]}</p>
+      <section className="nexus-section" id="works">
+        <div className="nexus-wrap">
+          <p className="nexus-label nexus-orange">03 / PROJECTS</p>
+          <h2 className="nexus-heading">施工実績</h2>
+          <p className="nexus-copy">さまざまな現場で培った経験を、次の仕事へ。</p>
+          <div className="nexus-projects">
+            {projects.map(p=><article className="nexus-project" key={p.no}>
+              <img src={p.image} alt={p.name}/>
+              <div className="nexus-project-info">
+                <span>PROJECT {p.no} / {p.year}</span>
+                <h3>{p.name}</h3>
+                <p>{p.type}</p>
               </div>
-            ))}
+            </article>)}
+          </div>
+          <p style={{fontSize:10,color:"#8793a0",marginTop:25}}>※ 写真・案件名はすべて架空の制作サンプルです。</p>
+        </div>
+      </section>
+
+      <section className="nexus-section" style={{background:"#e9edf0"}} id="flow">
+        <div className="nexus-wrap">
+          <p className="nexus-label nexus-orange">04 / WORK FLOW</p>
+          <h2 className="nexus-heading">ご依頼から完成まで</h2>
+          <p className="nexus-copy">ご相談からお引き渡しまで、分かりやすく丁寧に進めます。</p>
+          <div className="nexus-flow">
+            {[
+              ["01","お問い合わせ","まずはご要望やお悩みをお聞かせください。"],
+              ["02","お打ち合わせ","現地確認や内容の整理を行います。"],
+              ["03","お見積もり・施工","内容をご確認いただいたうえで施工します。"],
+              ["04","完成・お引き渡し","最終確認を行い、お引き渡しします。"]
+            ].map(f=><article className="nexus-flow-item" key={f[0]}>
+              <strong>{f[0]}</strong><h3>{f[1]}</h3><p>{f[2]}</p>
+            </article>)}
           </div>
         </div>
       </section>
 
-      <section className="nexus-dark px-[8%] py-24 text-center">
-        <p className="nexus-label nexus-accent mb-7">LET'S BUILD SOMETHING MEANINGFUL.</p>
-        <h2 className="nexus-serif text-5xl leading-tight">Your vision,<br/><i>our craftsmanship.</i></h2>
-        <p className="mt-7 text-sm text-white/60">理想の空間づくりについて、お気軽にご相談ください。</p>
-        <a href="#company" className="nexus-link mt-10">CONTACT & COMPANY</a>
-      </section>
-
-      <section id="company" className="nexus-section">
-        <div className="nexus-inner nexus-two grid grid-cols-2 gap-20">
+      <section className="nexus-section">
+        <div className="nexus-wrap nexus-message">
           <div>
-            <p className="nexus-label nexus-accent mb-6">05 / COMPANY PROFILE</p>
-            <h2 className="nexus-serif mb-10 text-5xl">Company.</h2>
-            <div className="divide-y divide-[#d7d5cd] text-xs">
-              {[
-                ["会社名","株式会社 NEXUS CONSTRUCTION"],
-                ["所在地","北海道札幌市○○区"],
-                ["事業内容","新築工事・リフォーム・店舗施工"],
-                ["営業時間","平日 9:00 — 18:00"],
-                ["電話番号","011-000-0000"],
-              ].map((row) => (
-                <div key={row[0]} className="grid grid-cols-[100px_1fr] gap-4 py-5">
-                  <span className="text-[#8c806c]">{row[0]}</span>
-                  <span>{row[1]}</span>
-                </div>
-              ))}
-            </div>
+            <p className="nexus-label nexus-orange">05 / OUR COMMITMENT</p>
+            <h2 className="nexus-heading">見えない部分にも、<br/>妥協しない。</h2>
+            <p className="nexus-copy">
+              建物の価値を守るのは、目に見える仕上がりだけではありません。
+              安全への配慮、工程の管理、細部への気配り。
+              当たり前のことを丁寧に積み重ねる姿勢を大切にしています。
+            </p>
           </div>
-          <div className="flex min-h-[330px] items-center justify-center bg-[#e5e3dc] p-10 text-center">
-            <div>
-              <p className="nexus-serif text-3xl tracking-[.16em]">NEXUS.</p>
-              <p className="nexus-label nexus-accent mt-5">CONSTRUCTION & DESIGN</p>
-              <p className="mt-8 text-xs leading-7 text-[#77786f]">LOCATION MAP<br/>MAP AREA / DEMO</p>
-            </div>
-          </div>
+          <img src={photos.site} alt="建設現場の作業風景"/>
         </div>
-        <p className="mt-16 text-center text-[10px] text-[#88877f]">このページは架空の建設会社を題材にした制作サンプルです。会社名・所在地・電話番号・施工事例等は実在の情報ではありません。</p>
       </section>
 
-      <footer className="border-t border-[#d7d5cd] bg-[#202321] px-[8%] py-10 text-center text-[#f1f0ec]">
-        <p className="nexus-serif text-2xl tracking-[.18em]">NEXUS<span className="nexus-accent">.</span></p>
-        <p className="nexus-label mt-4 text-white/45">BUILDING THE FUTURE</p>
-        <a href="/" className="mt-8 inline-block text-[10px] tracking-widest text-[#c2a77d] underline underline-offset-4">BACK TO FORM STUDIO</a>
-        <p className="mt-8 text-[9px] text-white/35">© NEXUS CONSTRUCTION — FICTIONAL DESIGN SAMPLE</p>
+      <section className="nexus-cta" id="contact">
+        <p className="nexus-label">CONTACT US</p>
+        <h2>建物づくりのご相談は、<br/>お気軽にお問い合わせください。</h2>
+        <p style={{fontSize:12,lineHeight:2}}>新築・改修・その他建築に関するご相談を承ります。</p>
+        <a href="mailto:info@example.com">お問い合わせはこちら →</a>
+      </section>
+
+      <footer className="nexus-footer">
+        <div className="nexus-footer-inner">
+          <div>
+            <div className="nexus-logo">NEXUS<span>.</span></div>
+            <small>CONSTRUCTION & ARCHITECTURE</small>
+          </div>
+          <div>
+            <small>〒060-0000 北海道札幌市中央区（架空の所在地）<br/>TEL 011-000-0000（架空の番号）</small>
+          </div>
+          <a href="/" style={{fontSize:10,letterSpacing:".12em"}}>BACK TO FORM STUDIO →</a>
+        </div>
+        <p style={{textAlign:"center",fontSize:9,color:"#8291a0",marginTop:35}}>このページは架空の建設会社を題材にした制作サンプルです。施工実績・所在地・連絡先等は実在の情報ではありません。</p>
       </footer>
     </main>
   );
