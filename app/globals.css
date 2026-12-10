@@ -2011,3 +2011,673 @@ a {
     transform: none;
   }
 }
+/* =========================================
+   FORM STUDIO - INTERACTIVE WORKS CAROUSEL
+========================================= */
+
+.works-carousel {
+  position: relative;
+  width: 100%;
+  padding: 45px 0 25px;
+  overflow: hidden;
+  perspective: 1400px;
+}
+
+.carousel-stage {
+  position: relative;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.carousel-orbit {
+  position: absolute;
+  width: min(680px, 85vw);
+  height: 210px;
+  border: 1px solid rgba(160, 145, 120, 0.22);
+  border-radius: 50%;
+  transform: rotateX(68deg);
+  pointer-events: none;
+}
+
+.carousel-orbit::before,
+.carousel-orbit::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(160, 145, 120, 0.12);
+  border-radius: 50%;
+  inset: 18px;
+}
+
+.carousel-orbit::after {
+  inset: 38px;
+}
+
+.carousel-card {
+  --card-offset: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(310px, 58vw);
+  height: 365px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: #f5f3ef;
+  border: 1px solid rgba(30, 30, 30, 0.12);
+  border-radius: 5px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.13);
+  transform:
+    translate(-50%, -50%)
+    translateX(calc(var(--card-offset) * 230px))
+    translateZ(calc(var(--card-offset) == 0 ? 0px : -180px))
+    rotateY(calc(var(--card-offset) * -13deg))
+    scale(calc(1 - min(abs(var(--card-offset)), 2) * 0.13));
+  opacity: 0.55;
+  filter: saturate(0.72);
+  z-index: calc(10 - abs(var(--card-offset)));
+  transition:
+    transform 850ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    opacity 650ms ease,
+    filter 650ms ease,
+    box-shadow 650ms ease;
+}
+
+.carousel-card.is-active {
+  opacity: 1;
+  filter: saturate(1);
+  z-index: 20;
+  box-shadow: 0 35px 90px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-card:not(.is-active) {
+  cursor: pointer;
+}
+
+.carousel-card-art {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  color: white;
+  background: #252525;
+}
+
+.carousel-card-art::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  right: -70px;
+  bottom: -90px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  transition: transform 1s ease;
+}
+
+.carousel-card:hover .carousel-card-art::before {
+  transform: scale(1.35) rotate(25deg);
+}
+
+.carousel-card-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 35%, rgba(255,255,255,0.12));
+  pointer-events: none;
+}
+
+.carousel-card-art > span {
+  position: relative;
+  z-index: 1;
+}
+
+.carousel-card-art .work-visual-number {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  letter-spacing: 0.18em;
+}
+
+.carousel-card-art .work-visual-word {
+  max-width: 210px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+}
+
+.carousel-card-art .work-visual-line {
+  width: 55px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.carousel-card-symbol {
+  position: absolute !important;
+  right: 20px;
+  bottom: 10px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 110px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.1);
+}
+
+.work-salon .carousel-card-art {
+  background: linear-gradient(145deg, #9b8179, #51413f);
+}
+
+.work-cafe .carousel-card-art {
+  background: linear-gradient(145deg, #a17b50, #403326);
+}
+
+.work-fitness .carousel-card-art {
+  background: linear-gradient(145deg, #53646a, #202a30);
+}
+
+.work-construction .carousel-card-art {
+  background: linear-gradient(145deg, #77766e, #30312f);
+}
+
+.work-consulting .carousel-card-art {
+  background: linear-gradient(145deg, #73747c, #292a33);
+}
+
+.carousel-card-caption {
+  min-height: 104px;
+  padding: 18px 21px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #f8f7f4;
+}
+
+.carousel-card-caption span {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #89847c;
+}
+
+.carousel-card-caption strong {
+  font-size: 17px;
+  font-weight: 500;
+  color: #222;
+}
+
+.carousel-card-caption small {
+  margin-top: 3px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #9a835f;
+}
+
+.carousel-controls {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 12px;
+}
+
+.carousel-controls > button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(50, 50, 50, 0.2);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 17px;
+  cursor: pointer;
+  transition: background 250ms ease, color 250ms ease, transform 250ms ease;
+}
+
+.carousel-controls > button:hover {
+  background: #222;
+  color: white;
+  transform: scale(1.08);
+}
+
+.carousel-pagination {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.carousel-pagination button {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #c9c5bd;
+  cursor: pointer;
+  transition: width 300ms ease, background 300ms ease;
+}
+
+.carousel-pagination button.active {
+  width: 25px;
+  background: #9b8058;
+}
+
+.carousel-hint {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #89847c;
+}
+
+
+/* =========================================
+   FLOATING OFFICIAL MASCOT
+========================================= */
+
+.mascot-assistant {
+  position: fixed;
+  right: 27px;
+  bottom: 25px;
+  z-index: 1000;
+  width: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.mascot-button {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  padding: 8px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(180, 180, 180, 0.55);
+  border-radius: 50%;
+  background: rgba(248, 248, 248, 0.92);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  isolation: isolate;
+  animation: mascot-float 4s ease-in-out infinite;
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.mascot-button:hover,
+.mascot-button:focus-visible {
+  transform: scale(1.09) translateY(-4px);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.22);
+  outline: none;
+}
+
+.mascot-button img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.mascot-aura {
+  position: absolute;
+  z-index: -1;
+  inset: -8px;
+  border: 1px solid rgba(164, 145, 111, 0.42);
+  border-radius: 50%;
+  animation: mascot-aura 5s linear infinite;
+}
+
+.mascot-contact-mark {
+  position: absolute;
+  right: -2px;
+  bottom: 1px;
+  z-index: 3;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #f8f8f8;
+  border-radius: 50%;
+  background: #242424;
+  color: white;
+  font-size: 12px;
+}
+
+.mascot-caption {
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  color: #77736d;
+  text-shadow: 0 1px 5px rgba(255, 255, 255, 0.9);
+}
+
+.mascot-message {
+  position: absolute;
+  right: 5px;
+  bottom: 123px;
+  width: max-content;
+  max-width: 235px;
+  padding: 12px 16px;
+  border: 1px solid rgba(40, 40, 40, 0.1);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  color: #333;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  transform: translateY(9px);
+  pointer-events: none;
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+
+.mascot-message::after {
+  content: "";
+  position: absolute;
+  right: 28px;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-right: 1px solid rgba(40, 40, 40, 0.1);
+  border-bottom: 1px solid rgba(40, 40, 40, 0.1);
+  transform: rotate(45deg);
+}
+
+.mascot-message.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================================
+   ADDITIONAL MOTION
+========================================= */
+
+@keyframes mascot-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes mascot-aura {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    transform: rotate(360deg) scale(1.04);
+  }
+}
+
+@keyframes carousel-glow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.08);
+  }
+}
+
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 850ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 850ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-card,
+.price-card,
+.work-card,
+.step-row {
+  transition:
+    transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 450ms ease,
+    border-color 450ms ease;
+}
+
+.service-card:hover,
+.price-card:hover {
+  transform: translateY(-8px);
+}
+
+.work-card:hover {
+  transform: translateY(-7px);
+}
+
+.step-row:hover {
+  transform: translateX(7px);
+}
+
+.hero-orbit {
+  animation: hero-orbit-rotate 24s linear infinite;
+}
+
+.orbit-two {
+  animation-duration: 32s;
+  animation-direction: reverse;
+}
+
+.orbit-three {
+  animation-duration: 42s;
+}
+
+@keyframes hero-orbit-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.button-primary,
+.button-light,
+.header-contact,
+.button-text {
+  transition:
+    transform 300ms ease,
+    opacity 300ms ease,
+    background 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.button-primary:hover,
+.button-light:hover,
+.header-contact:hover {
+  transform: translateY(-3px);
+}
+
+.button-text:hover {
+  opacity: 0.65;
+}
+
+.site-header {
+  transition: box-shadow 300ms ease, background 300ms ease;
+}
+
+.site-header:hover {
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.055);
+}
+
+.contact-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-banner::before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  right: -100px;
+  top: -190px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  animation: banner-orbit 28s linear infinite;
+  pointer-events: none;
+}
+
+.contact-banner::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: -35px;
+  top: -125px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  animation: banner-orbit 20s linear infinite reverse;
+  pointer-events: none;
+}
+
+@keyframes banner-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .carousel-card {
+    width: 270px;
+    height: 340px;
+  }
+
+  .carousel-stage {
+    height: 405px;
+  }
+
+  .carousel-card {
+    transform:
+      translate(-50%, -50%)
+      translateX(calc(var(--card-offset) * 190px))
+      translateZ(-130px)
+      rotateY(calc(var(--card-offset) * -12deg))
+      scale(calc(1 - min(abs(var(--card-offset)), 2) * 0.12));
+  }
+}
+
+@media (max-width: 600px) {
+  .works-carousel {
+    padding-top: 20px;
+    padding-bottom: 10px;
+  }
+
+  .carousel-stage {
+    height: 355px;
+  }
+
+  .carousel-card {
+    width: min(245px, 70vw);
+    height: 315px;
+    transform:
+      translate(-50%, -50%)
+      translateX(calc(var(--card-offset) * 145px))
+      translateZ(-100px)
+      rotateY(calc(var(--card-offset) * -10deg))
+      scale(calc(1 - min(abs(var(--card-offset)), 2) * 0.1));
+  }
+
+  .carousel-card-caption {
+    min-height: 88px;
+    padding: 14px 16px;
+  }
+
+  .carousel-card-caption strong {
+    font-size: 15px;
+  }
+
+  .carousel-card-art {
+    padding: 20px;
+  }
+
+  .carousel-card-art .work-visual-word {
+    font-size: 25px;
+  }
+
+  .carousel-controls {
+    gap: 20px;
+  }
+
+  .carousel-controls > button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .carousel-hint {
+    padding: 0 15px;
+    font-size: 10px;
+  }
+
+  .mascot-assistant {
+    right: 12px;
+    bottom: 14px;
+    width: 82px;
+  }
+
+  .mascot-button {
+    width: 68px;
+    height: 68px;
+    padding: 6px;
+  }
+
+  .mascot-contact-mark {
+    width: 21px;
+    height: 21px;
+    font-size: 10px;
+  }
+
+  .mascot-message {
+    right: 0;
+    bottom: 95px;
+    max-width: 205px;
+    font-size: 10px;
+  }
+
+  .mascot-caption {
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .motion-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
