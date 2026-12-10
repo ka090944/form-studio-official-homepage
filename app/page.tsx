@@ -1,6 +1,14 @@
+
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type ReactNode,
+  type FocusEvent,
+} from "react";
 
 type Page = "home" | "service" | "works" | "about" | "contact";
 
@@ -117,6 +125,11 @@ export default function Home() {
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>(".motion-reveal");
 
+    if (typeof IntersectionObserver === "undefined") {
+      elements.forEach((element) => element.classList.add("is-visible"));
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -130,6 +143,7 @@ export default function Home() {
     );
 
     elements.forEach((element) => observer.observe(element));
+
     return () => observer.disconnect();
   }, [currentPage]);
 
@@ -400,7 +414,7 @@ export default function Home() {
             <section className="section-pad works-empty-page">
               <div className="section-label">制作サンプル一覧</div>
               <h2>さまざまな業種に対応</h2>
-              <p>
+              <p className="works-intro">
                 以下はFORM STUDIOが対応できるホームページのイメージを紹介する架空の制作サンプルです。
                 それぞれのサンプルをクリックすると、専用のデモページをご覧いただけます。
               </p>
@@ -490,14 +504,27 @@ function WorksCarousel() {
 
   useEffect(() => {
     if (paused) return;
+
     const timer = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % count);
-    }, 3800);
+    }, 4200);
+
     return () => window.clearInterval(timer);
   }, [paused, count]);
 
-  const selectPrevious = () => setActiveIndex((current) => (current - 1 + count) % count);
-  const selectNext = () => setActiveIndex((current) => (current + 1) % count);
+  const selectPrevious = () => {
+    setActiveIndex((current) => (current - 1 + count) % count);
+  };
+
+  const selectNext = () => {
+    setActiveIndex((current) => (current + 1) % count);
+  };
+
+  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setPaused(false);
+    }
+  };
 
   return (
     <div
@@ -505,25 +532,35 @@ function WorksCarousel() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node)) setPaused(false);
-      }}
+      onBlur={handleBlur}
     >
       <div className="carousel-stage">
         <div className="carousel-orbit" aria-hidden="true" />
+
         {worksSamples.map((work, index) => {
           const offset = (index - activeIndex + count) % count;
           const normalized = offset > Math.floor(count / 2) ? offset - count : offset;
+          const positionClass =
+            normalized === 0
+              ? "position-center"
+              : normalized === 1
+                ? "position-right-one"
+                : normalized === -1
+                  ? "position-left-one"
+                  : normalized === 2
+                    ? "position-right-two"
+                    : "position-left-two";
+
           const isActive = index === activeIndex;
 
           return (
             <a
               key={work.number}
               href={work.href}
-              className={`carousel-card work-${work.visual} ${isActive ? "is-active" : ""}`}
-              style={{ "--card-offset": normalized } as React.CSSProperties}
+              className={`carousel-card work-${work.visual} ${positionClass} ${isActive ? "is-active" : ""}`}
               aria-label={`${work.title}のデモを見る`}
               aria-current={isActive ? "true" : undefined}
+              tabIndex={Math.abs(normalized) > 1 ? -1 : 0}
               onClick={(event) => {
                 if (!isActive) {
                   event.preventDefault();
@@ -551,6 +588,7 @@ function WorksCarousel() {
         <button type="button" onClick={selectPrevious} aria-label="前の制作サンプル">
           ←
         </button>
+
         <div className="carousel-pagination" aria-label="制作サンプルを選択">
           {worksSamples.map((work, index) => (
             <button
@@ -563,11 +601,15 @@ function WorksCarousel() {
             />
           ))}
         </div>
+
         <button type="button" onClick={selectNext} aria-label="次の制作サンプル">
           →
         </button>
       </div>
-      <p className="carousel-hint">カードを選択して、各デザインのデモをご覧いただけます。</p>
+
+      <p className="carousel-hint">
+        カードを選択して、各デザインのデモをご覧いただけます。
+      </p>
     </div>
   );
 }
@@ -585,6 +627,7 @@ function MascotAssistant({ onClick }: { onClick: () => void }) {
       <div className={`mascot-message ${messageVisible ? "is-visible" : ""}`}>
         ホームページ制作のご相談はこちら
       </div>
+
       <button
         className="mascot-button"
         type="button"
@@ -597,6 +640,7 @@ function MascotAssistant({ onClick }: { onClick: () => void }) {
         <img src="/fs-mascot.png" alt="" />
         <span className="mascot-contact-mark">↗</span>
       </button>
+
       <span className="mascot-caption">ASK FORM STUDIO</span>
     </div>
   );
@@ -646,7 +690,7 @@ function ContactForm() {
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState("");
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSending(true);
     setResult("");
@@ -659,7 +703,10 @@ function ContactForm() {
       });
 
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "送信に失敗しました。");
+
+      if (!response.ok) {
+        throw new Error(data.error || "送信に失敗しました。");
+      }
 
       setResult("お問い合わせを送信しました。ありがとうございます。");
       setName("");
@@ -678,23 +725,49 @@ function ContactForm() {
       <form className="contact-form" onSubmit={handleSubmit}>
         <label>
           お名前 <span>必須</span>
-          <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="例：山田 太郎" />
+          <input
+            required
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="例：山田 太郎"
+          />
         </label>
+
         <label>
           メールアドレス <span>必須</span>
-          <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="例：info@example.com" />
+          <input
+            required
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="例：info@example.com"
+          />
         </label>
+
         <label>
           会社名・屋号
-          <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="任意" />
+          <input
+            value={company}
+            onChange={(event) => setCompany(event.target.value)}
+            placeholder="任意"
+          />
         </label>
+
         <label>
           ご相談内容 <span>必須</span>
-          <textarea required rows={7} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="制作したいホームページの内容やご相談事項をご記入ください。" />
+          <textarea
+            required
+            rows={7}
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+            placeholder="制作したいホームページの内容やご相談事項をご記入ください。"
+          />
         </label>
+
         <button className="button-primary submit-button" type="submit" disabled={sending}>
           {sending ? "送信中..." : "お問い合わせを送信する"} <span>↗</span>
         </button>
+
         {result && <p className="form-result" role="status">{result}</p>}
       </form>
     </section>
