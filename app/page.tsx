@@ -4,7 +4,6 @@
 import {
   useEffect,
   useState,
-  type CSSProperties,
   type FormEvent,
   type ReactNode,
   type FocusEvent,
